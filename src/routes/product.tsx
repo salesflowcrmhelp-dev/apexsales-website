@@ -24,7 +24,7 @@ const PRODUCT_FAQS = [
   },
   {
     q: "Will my team actually use it, or will it become another spreadsheet?",
-    a: "ApexSales is built for reps first — a clean pipeline, quick deal updates, and reminders that do the chasing for you. If updating a deal takes more than a minute, that's our bug, not your team's habit.",
+    a: "SalesFlow Hub is built for reps first — a clean pipeline, quick deal updates, and reminders that do the chasing for you. If updating a deal takes more than a minute, that's our bug, not your team's habit.",
   },
   {
     q: "Can I migrate my deals from my current tool or Excel?",
@@ -44,7 +44,7 @@ const PRODUCT_FAQS = [
   },
   {
     q: "Do I need a credit card to try it?",
-    a: "No. The Starter plan is free with no card required, and it doesn't expire — upgrade only when your team needs more seats or controls.",
+    a: "No. Start with a 7-day free trial with no card required — then choose Starter (₹499/mo), Growth (₹1,499/mo), or Pro (₹2,999/mo) as your team scales.",
   },
 ];
 
@@ -52,17 +52,17 @@ const PRODUCT_FAQS = [
 export const Route = createFileRoute("/product")({
   head: () => ({
     meta: [
-      { title: "Product — ApexSales" },
+      { title: "Product — SalesFlow Hub" },
       {
         name: "description",
         content:
-          "Pipeline, AI insights, forecasting, automation, targets and activity tracking — explore everything inside the ApexSales revenue intelligence CRM.",
+          "Pipeline, AI insights, forecasting, automation, targets and activity tracking — explore everything inside the SalesFlow Hub revenue intelligence CRM.",
       },
-      { property: "og:title", content: "Product — ApexSales" },
+      { property: "og:title", content: "Product — SalesFlow Hub" },
       {
         property: "og:description",
         content:
-          "Pipeline, AI insights, forecasting, automation, targets and activity tracking — explore everything inside the ApexSales revenue intelligence CRM.",
+          "Pipeline, AI insights, forecasting, automation, targets and activity tracking — explore everything inside the SalesFlow Hub revenue intelligence CRM.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/product" },
@@ -83,7 +83,7 @@ const MODULES = [
   {
     letter: "A",
     title: "AI insights",
-    copy: "Signals that flag at-risk and high-potential deals early. ApexSales reads deal notes, email tone, and activity gaps to tell you which deals need attention this week — and why.",
+    copy: "Signals that flag at-risk and high-potential deals early. SalesFlow Hub reads deal notes, email tone, and activity gaps to tell you which deals need attention this week — and why.",
     points: ["Deal health scores", "Risk explanations in plain language", "Next-best-action suggestions"],
   },
   {
@@ -103,7 +103,7 @@ const MODULES = [
 const AUTOMATION_CARDS = [
   {
     title: "Follow-up reminders",
-    copy: "Set a next step on any deal and ApexSales reminds the rep on time — in-app and on WhatsApp. No more \u201carre yaar, bhool gaya\u201d.",
+    copy: "Set a next step on any deal and SalesFlow Hub reminds the rep on time — in-app and on WhatsApp. No more \u201carre yaar, bhool gaya\u201d.",
     points: ["One-tap next steps", "WhatsApp & email nudges", "Escalate when overdue"],
   },
   {
@@ -197,7 +197,7 @@ function Automation() {
   );
 }
 
-/* ---------- Forecasting & reports (coded from live ApexSales data) ---------- */
+/* ---------- Forecasting & reports (coded from live SalesFlow Hub data) ---------- */
 
 const DASH_KPI = [
   {
@@ -426,7 +426,7 @@ function Forecasting() {
         </h2>
         <p className="mt-3 text-sm text-moss sm:text-base">
           Revenue velocity vs target pace, a live stage-wise pipeline, and a weighted forecast that
-          updates itself from real deals — all rendered fresh inside ApexSales.
+          updates itself from real deals — all rendered fresh inside SalesFlow Hub.
         </p>
       </div>
 
@@ -611,11 +611,11 @@ function Forecasting() {
   );
 }
 
-/* ---------- Team performance (coded from live ApexSales data) ---------- */
+/* ---------- Team performance (coded from live SalesFlow Hub data) ---------- */
 
 const REPS = [
-  { rank: 1, initials: "HG", name: "Harsh Goyal", you: true, deals: 23, revenue: "₹2,57,830", pct: 131, width: 100, avatar: "bg-amber/25 text-amber", bar: "bg-amber" },
-  { rank: 2, initials: "KA", name: "Kashish", you: false, deals: 10, revenue: "₹1,54,580", pct: 99, width: 60, avatar: "bg-vivid/20 text-forest", bar: "bg-vivid" },
+  { rank: 1, initials: "AM", name: "Aarav Mehta", you: true, deals: 23, revenue: "₹2,57,830", pct: 131, width: 100, avatar: "bg-amber/25 text-amber", bar: "bg-amber" },
+  { rank: 2, initials: "KN", name: "Kavya Nair", you: false, deals: 10, revenue: "₹1,54,580", pct: 99, width: 60, avatar: "bg-vivid/20 text-forest", bar: "bg-vivid" },
   { rank: 3, initials: "RS", name: "Rohan Sharma", you: false, deals: 0, revenue: "₹0", pct: 0, width: 0, avatar: "bg-sky/15 text-sky", bar: "bg-sky" },
   { rank: 4, initials: "VM", name: "Vikram Malhotra", you: false, deals: 0, revenue: "₹0", pct: 0, width: 0, avatar: "bg-violet/15 text-violet", bar: "bg-violet" },
 ];
@@ -810,7 +810,7 @@ const STEPS = [
   {
     n: "01",
     title: "Connect your data",
-    copy: "Sync email, calendar, and your existing CRM in minutes. ApexSales backfills 90 days of history so insights start on day one.",
+    copy: "Sync email, calendar, and your existing CRM in minutes. SalesFlow Hub backfills 90 days of history so insights start on day one.",
   },
   {
     n: "02",
@@ -835,7 +835,7 @@ function ProductPage() {
           One workspace for your entire revenue engine.
         </h1>
         <p className="mt-5 max-w-[52ch] text-base text-moss sm:text-lg">
-          ApexSales replaces the spreadsheet-and-guesswork stack with a single calm workspace:
+          SalesFlow Hub replaces the spreadsheet-and-guesswork stack with a single calm workspace:
           pipeline, AI insights, forecasting, automation, targets and activity tracking that stay
           in sync on their own.
         </p>
