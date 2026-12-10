@@ -78,13 +78,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ApexSales — Revenue Intelligence CRM" },
+      { title: "SalesFlow Hub — Revenue Intelligence CRM" },
       {
         name: "description",
         content:
-          "ApexSales is the revenue intelligence CRM for modern sales teams — pipeline, AI insights, forecasting and activity tracking in one workspace.",
+          "SalesFlow Hub is the revenue intelligence CRM for modern sales teams — pipeline, AI insights, forecasting and activity tracking in one workspace.",
       },
-      { property: "og:title", content: "ApexSales — Revenue Intelligence CRM" },
+      { property: "og:title", content: "SalesFlow Hub — Revenue Intelligence CRM" },
       {
         property: "og:description",
         content: "Close more deals with a clearer line of sight.",

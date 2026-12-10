@@ -5,17 +5,17 @@ import { Reveal } from "@/components/reveal";
 export const Route = createFileRoute("/customers")({
   head: () => ({
     meta: [
-      { title: "Customers — ApexSales" },
+      { title: "Customers — SalesFlow Hub" },
       {
         name: "description",
         content:
-          "Sales teams across India and beyond trust ApexSales to forecast accurately and close more deals. Read their stories.",
+          "Sales teams across India and beyond trust SalesFlow Hub to forecast accurately and close more deals. Read their stories.",
       },
-      { property: "og:title", content: "Customers — ApexSales" },
+      { property: "og:title", content: "Customers — SalesFlow Hub" },
       {
         property: "og:description",
         content:
-          "Sales teams across India and beyond trust ApexSales to forecast accurately and close more deals. Read their stories.",
+          "Sales teams across India and beyond trust SalesFlow Hub to forecast accurately and close more deals. Read their stories.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/customers" },
@@ -72,7 +72,7 @@ function CustomersPage() {
             Teams that stopped guessing their quarter.
           </h1>
           <p className="mt-5 max-w-[52ch] text-base text-moss sm:text-lg">
-            From early-stage startups to public companies, revenue teams use ApexSales to see their
+            From early-stage startups to public companies, revenue teams use SalesFlow Hub to see their
             pipeline clearly and act before deals slip.
           </p>
         </section>
@@ -112,14 +112,14 @@ function CustomersPage() {
           <div className="rounded-[min(1.4vw,20px)] bg-white/60 p-8 text-center ring-1 ring-black/5 backdrop-blur-xl sm:p-10">
             <h2 className="font-display text-2xl text-pretty sm:text-3xl">Join 400+ revenue teams</h2>
             <p className="mx-auto mt-3 max-w-[44ch] text-sm text-moss">
-              Start free with your team today, or book a demo to see ApexSales on your own data.
+              Start a 7-day free trial with your team today, or book a demo to see SalesFlow Hub on your own data.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 to="/pricing"
                 className="inline-flex items-center rounded-full bg-vivid px-6 py-3 text-sm font-semibold text-forest ring-1 ring-vivid transition-transform hover:scale-[1.02]"
               >
-                Start free
+                Start 7-day trial
               </Link>
               <Link
                 to="/product"

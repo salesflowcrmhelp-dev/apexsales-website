@@ -4,17 +4,17 @@ import { PageShell } from "@/components/site";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [
-      { title: "Privacy Policy — ApexSales" },
+      { title: "Privacy Policy — SalesFlow Hub" },
       {
         name: "description",
         content:
-          "How ApexSales collects, uses, and protects your data. Plain-language privacy policy for the ApexSales revenue intelligence CRM.",
+          "How SalesFlow Hub collects, uses, and protects your data. Plain-language privacy policy for the SalesFlow Hub revenue intelligence CRM.",
       },
-      { property: "og:title", content: "Privacy Policy — ApexSales" },
+      { property: "og:title", content: "Privacy Policy — SalesFlow Hub" },
       {
         property: "og:description",
         content:
-          "How ApexSales collects, uses, and protects your data. Plain-language privacy policy for the ApexSales revenue intelligence CRM.",
+          "How SalesFlow Hub collects, uses, and protects your data. Plain-language privacy policy for the SalesFlow Hub revenue intelligence CRM.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/privacy" },
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/privacy")({
 const SECTIONS = [
   {
     title: "What we collect",
-    copy: "Account details (name, work email), the CRM data you connect (deals, contacts, activities), and product usage data that helps us improve ApexSales. We never sell your data to anyone.",
+    copy: "Account details (name, work email), the CRM data you connect (deals, contacts, activities), and product usage data that helps us improve SalesFlow Hub. We never sell your data to anyone.",
   },
   {
     title: "How we use it",
@@ -44,7 +44,7 @@ const SECTIONS = [
   },
   {
     title: "Your rights",
-    copy: "Export or delete your data anytime from settings. On account deletion, all data is removed within 30 days, including from backups. For any request, write to privacy@apexsales.example.",
+    copy: "Export or delete your data anytime from settings. On account deletion, all data is removed within 30 days, including from backups. For any request, write to hello@salesflowhub.cloud or salesflowcrmhelp@gmail.com.",
   },
   {
     title: "Cookies & analytics",
@@ -63,7 +63,7 @@ function PrivacyPage() {
           Your pipeline data stays yours.
         </h1>
         <p className="mt-5 max-w-[52ch] text-base text-moss sm:text-lg">
-          Last updated: September 2026. This policy explains, in plain language, what ApexSales
+          Last updated: December 2026. This policy explains, in plain language, what SalesFlow Hub
           collects and how we protect it.
         </p>
       </section>

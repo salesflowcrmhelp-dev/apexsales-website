@@ -5,13 +5,13 @@ import { Reveal } from "@/components/reveal";
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
-      { title: "Blog — ApexSales" },
+      { title: "Blog — SalesFlow Hub" },
       {
         name: "description",
         content:
-          "Practical notes on pipeline hygiene, forecasting discipline, and running a modern revenue team — from the ApexSales team.",
+          "Practical notes on pipeline hygiene, forecasting discipline, and running a modern revenue team — from the SalesFlow Hub team.",
       },
-      { property: "og:title", content: "Blog — ApexSales" },
+      { property: "og:title", content: "Blog — SalesFlow Hub" },
       {
         property: "og:description",
         content:
@@ -97,6 +97,7 @@ function BlogPage() {
           <p className="text-sm text-moss">Want these in your inbox once a month?</p>
           <Link
             to="/"
+            hash="demo"
             className="mt-4 inline-flex items-center rounded-full bg-vivid px-6 py-3 text-sm font-semibold text-forest ring-1 ring-vivid transition-transform hover:scale-[1.02]"
           >
             Book a demo

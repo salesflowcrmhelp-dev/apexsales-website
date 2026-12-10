@@ -2,11 +2,7 @@ import { Link } from "@tanstack/react-router";
 import logoMark from "@/assets/logo-mark.png";
 import { ChatWidget } from "@/components/chat-widget";
 
-// TODO: replace with the real WhatsApp business number (country code + number, no + or spaces).
-const WHATSAPP_NUMBER = "919000000000";
-const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hi, I'd like to know more about ApexSales."
-)}`;
+const SUPPORT_EMAIL_LINK = "mailto:salesflowcrmhelp@gmail.com?subject=SalesFlow%20Hub%20Inquiry";
 
 export function SiteHeader() {
   return (
@@ -14,8 +10,8 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
         <Link to="/" className="flex items-center gap-2">
           <span className="flex items-center gap-2">
-            <img src={logoMark} alt="ApexSales logo" width={32} height={32} className="size-8" />
-            <span className="font-display text-xl text-forest">ApexSales</span>
+            <img src={logoMark} alt="SalesFlow Hub logo" width={32} height={32} className="size-8" />
+            <span className="font-display text-xl text-forest">SalesFlow Hub</span>
           </span>
         </Link>
         <nav className="hidden items-center gap-1 text-sm font-medium text-moss md:flex">
@@ -48,7 +44,7 @@ export function SiteHeader() {
             Book demo
           </Link>
           <a
-            href="https://apex.salesflowhub.cloud"
+            href="https://app.salesflowhub.cloud"
             className="btn-shine inline-flex items-center rounded-full bg-forest px-4 py-2 text-sm font-semibold text-paper shadow-sm transition-colors hover:bg-forest/90"
           >
             Launch CRM &rarr;
@@ -64,7 +60,7 @@ export function SiteFooter() {
     { label: "Product", to: "/product" },
     { label: "AI Actions", to: "/assistant" },
     { label: "Pricing", to: "/pricing" },
-    { label: "Why ApexSales", to: "/compare" },
+    { label: "Why SalesFlow Hub", to: "/compare" },
     { label: "Customers", to: "/customers" },
   ];
   const companyLinks = [
@@ -80,8 +76,8 @@ export function SiteFooter() {
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2">
               <span className="flex items-center gap-2">
-                <img src={logoMark} alt="ApexSales logo" width={32} height={32} loading="lazy" className="size-8" />
-                <p className="font-display text-lg">ApexSales</p>
+                <img src={logoMark} alt="SalesFlow Hub logo" width={32} height={32} loading="lazy" className="size-8" />
+                <p className="font-display text-lg">SalesFlow Hub</p>
               </span>
             </div>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-moss">
@@ -89,9 +85,7 @@ export function SiteFooter() {
               insights, forecasting and activity tracking in one place.
             </p>
             <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noreferrer"
+              href={SUPPORT_EMAIL_LINK}
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-forest/5 px-3 py-1.5 text-xs font-semibold text-forest ring-1 ring-forest/15 transition-colors hover:bg-forest/10"
             >
               <svg
@@ -101,9 +95,10 @@ export function SiteFooter() {
                 strokeWidth="2"
                 className="size-3.5"
               >
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
-              Chat with us on WhatsApp
+              Contact SalesFlow Hub support
             </a>
           </div>
 
@@ -136,7 +131,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-10 flex flex-col gap-2 border-t border-black/5 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-moss">© 2026 ApexSales, Inc. All rights reserved.</p>
+          <p className="text-xs text-moss">© 2026 SalesFlow Hub. All rights reserved.</p>
           <p className="text-xs text-moss">
             Made in India · Prices in INR, GST extra as applicable
           </p>
@@ -145,7 +140,6 @@ export function SiteFooter() {
     </footer>
   );
 }
-
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
