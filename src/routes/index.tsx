@@ -10,18 +10,18 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "ApexSales — Revenue Intelligence CRM",
+        title: "SalesFlow Hub — Revenue Intelligence CRM",
       },
       {
         name: "description",
         content:
-          "ApexSales turns scattered pipeline data into confident forecasts your whole team can act on. Pipeline, AI insights, forecasting and activity tracking in one calm green workspace.",
+          "SalesFlow Hub turns scattered pipeline data into confident forecasts your whole team can act on. Pipeline, AI insights, forecasting and activity tracking in one calm green workspace.",
       },
-      { property: "og:title", content: "ApexSales — Revenue Intelligence CRM" },
+      { property: "og:title", content: "SalesFlow Hub — Revenue Intelligence CRM" },
       {
         property: "og:description",
         content:
-          "Close more deals with a clearer line of sight. ApexSales is the revenue intelligence CRM for modern sales teams.",
+          "Close more deals with a clearer line of sight. SalesFlow Hub is the revenue intelligence CRM for modern sales teams.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
@@ -44,11 +44,11 @@ function Hero() {
           Close more deals with a clearer line of sight.
         </h1>
         <p className="mx-auto mt-6 max-w-[52ch] text-base leading-relaxed text-moss sm:text-lg">
-          ApexSales turns scattered pipeline data into confident forecasts your whole team can act on. Built for Indian sales teams — pricing in rupees, support in your timezone.
+          SalesFlow Hub turns scattered pipeline data into confident forecasts your whole team can act on. Built for Indian sales teams — pricing in rupees, support in your timezone.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="https://apex.salesflowhub.cloud"
+            href="https://app.salesflowhub.cloud"
             className="btn-shine inline-flex items-center gap-2 rounded-full bg-vivid px-7 py-3.5 text-sm font-semibold text-forest shadow-lg shadow-vivid/30 transition-transform hover:scale-[1.03]"
           >
             Launch CRM Workspace &rarr;
@@ -133,7 +133,7 @@ function FounderNote() {
           <div className="max-w-2xl">
             <span className="eyebrow">From the founder</span>
             <h2 className="mt-4 font-display text-3xl text-pretty sm:text-4xl">
-              Why we built ApexSales
+              Why we built SalesFlow Hub
             </h2>
             <div className="mt-5 space-y-4 text-sm leading-relaxed text-moss sm:text-base">
               <p>
@@ -142,7 +142,7 @@ function FounderNote() {
                 apps and memory. Forecasts were guesswork, and follow-ups slipped through cracks.
               </p>
               <p>
-                ApexSales is the tool I wished existed: a CRM that speaks rupees, understands how
+                SalesFlow Hub is the tool I wished existed: a CRM that speaks rupees, understands how
                 Indian teams actually sell, and tells you what to do next — not just what happened.
                 We're early, we're small, and we're building in the open. If you try it, you'll
                 talk directly to the people making it.
@@ -154,7 +154,7 @@ function FounderNote() {
               </span>
               <div>
                 <p className="text-sm font-semibold text-forest">Harsh</p>
-                <p className="text-xs text-moss">Founder, ApexSales</p>
+                <p className="text-xs text-moss">Founder, SalesFlow Hub</p>
               </div>
             </div>
           </div>
@@ -277,7 +277,7 @@ function DashboardPreview() {
         <span className="eyebrow">Real product</span>
         <h2 className="mt-3 font-display text-2xl text-pretty sm:text-3xl">Your numbers, at a glance</h2>
         <p className="mt-2 text-xs text-moss sm:text-sm">
-          A closer look at ApexSales — pipeline value, win rate, targets and your incentive.
+          A closer look at SalesFlow Hub — pipeline value, win rate, targets and your incentive.
         </p>
       </Reveal>
 
@@ -538,11 +538,11 @@ const FAQS = [
   },
   {
     q: "Do we have to change how reps work?",
-    a: "No. ApexSales captures activity automatically and fits around your existing deal stages. Reps keep selling — the system fills in the records.",
+    a: "No. SalesFlow Hub captures activity automatically and fits around your existing deal stages. Reps keep selling — the system fills in the records.",
   },
   {
     q: "How accurate are the AI forecasts?",
-    a: "Teams on Growth typically forecast within 4–6% of actuals after their first full quarter, once the model has learned their cycle.",
+    a: "Teams on Pro typically forecast within 4–6% of actuals after their first full quarter, once the model has learned their cycle.",
   },
   {
     q: "Is our data secure?",
@@ -646,7 +646,7 @@ function DemoForm() {
       <div className="card-solid-lg grid items-center gap-8 p-6 sm:p-10 lg:grid-cols-2">
         <div>
           <h2 className="max-w-[20ch] font-display text-2xl text-pretty sm:text-4xl">
-            See ApexSales on your own pipeline.
+            See SalesFlow Hub on your own pipeline.
           </h2>
           <p className="mt-4 max-w-[44ch] text-sm leading-relaxed text-moss sm:text-base">
             Tell us a little about your team and we'll set up a 30-minute walkthrough — your
@@ -747,14 +747,14 @@ function Cta() {
           Stop guessing your quarter. Start knowing it.
         </h2>
         <p className="mx-auto mt-3 max-w-[46ch] text-sm text-paper/70">
-          Free for teams up to 5 seats. Upgrade to Growth at ₹3,499 per seat when you're ready.
+          Start your 7-day free trial — plans start at ₹499/month for up to 5 seats.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             to="/pricing"
             className="btn-shine inline-flex items-center rounded-full bg-vivid px-6 py-3 text-sm font-semibold text-forest ring-1 ring-vivid transition-transform hover:scale-[1.02]"
           >
-            Start free
+            See pricing & trial
           </Link>
           <Link
             to="/"
