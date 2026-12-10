@@ -99,6 +99,7 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-body);
+    font-size-adjust: from-font;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -109,6 +110,7 @@
     font-family: var(--font-display);
     font-weight: 800;
     letter-spacing: -0.02em;
+    font-size-adjust: from-font;
   }
 }
 
@@ -631,4 +633,3 @@
     animation: none;
   }
 }
-
