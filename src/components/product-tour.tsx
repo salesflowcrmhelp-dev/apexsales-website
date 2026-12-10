@@ -9,7 +9,7 @@ const STEPS = [
   {
     label: "AI next-best-action",
     title: "AI tells you what to do next",
-    copy: "For every deal, ApexSales reads stage, idle days and last activity — then suggests the smartest next move: follow-up call, proposal, or nurture. Right where reps work.",
+    copy: "For every deal, SalesFlow Hub reads stage, idle days and last activity — then suggests the smartest next move: follow-up call, proposal, or nurture. Right where reps work.",
   },
   {
     label: "Forecasting",
@@ -191,7 +191,7 @@ function FieldVisual() {
       <div className="tour-float mx-auto mt-4 w-full max-w-[230px] rounded-[1.8rem] bg-forest/5 p-2 ring-1 ring-black/10">
         <div className="rounded-[1.4rem] bg-white p-3 ring-1 ring-black/5">
           <p className="text-center text-[9px] font-semibold uppercase tracking-wider text-moss">
-            ApexSales
+            SalesFlow Hub
           </p>
           <div className="tour-in mt-3 rounded-xl bg-paper/80 p-2.5 ring-1 ring-black/5" style={{ animationDelay: "0.1s" }}>
             <p className="text-xs font-semibold text-forest">Vayu Aerospace</p>
@@ -258,7 +258,7 @@ export function ProductTour() {
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <span className="eyebrow">Product tour</span>
         <h2 className="mt-4 font-display text-3xl text-pretty sm:text-4xl">
-          Watch ApexSales work — as you scroll
+          Watch SalesFlow Hub work — as you scroll
         </h2>
         <p className="mt-3 text-sm text-moss sm:text-base">
           No videos, no docs. Just keep scrolling and see exactly what your team gets.
@@ -272,7 +272,7 @@ export function ProductTour() {
             <TourVisual step={active} />
             <div className="mt-5 flex items-center justify-between gap-4">
               <div className="flex gap-1.5">
-                {STEPS.map((_, i) => (
+                {STEPS.map((s, i) => (
                   <span
                     key={i}
                     className={`h-1.5 rounded-full transition-all duration-300 ${

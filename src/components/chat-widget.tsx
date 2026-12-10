@@ -5,14 +5,14 @@ import logoMark from "@/assets/logo-mark.png";
 type Msg = { role: "user" | "assistant"; content: string };
 
 const SUGGESTIONS: { emoji: string; text: string }[] = [
-  { emoji: "👋", text: "What is ApexSales?" },
+  { emoji: "👋", text: "What is SalesFlow Hub?" },
   { emoji: "💰", text: "How much does it cost?" },
   { emoji: "📊", text: "How is it better than Excel?" },
   { emoji: "🗓️", text: "How do I book a demo?" },
 ];
 
 const GREETING =
-  "Hey! 👋 I'm Apex — the ApexSales assistant. Ask me anything about the product, pricing, or setup. How can I help?";
+  "Hey! 👋 I'm Flow — the SalesFlow Hub assistant. Ask me anything about the product, plans, or setup. How can I help?";
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -96,7 +96,7 @@ export function ChatWidget() {
       {open && (
         <div
           role="dialog"
-          aria-label="ApexSales assistant chat"
+          aria-label="SalesFlow Hub assistant chat"
           className="chat-pop fixed right-4 bottom-[5.75rem] z-50 flex h-[32rem] max-h-[calc(100dvh-7rem)] w-[min(92vw,23rem)] flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10"
         >
           {/* Header */}
@@ -110,7 +110,7 @@ export function ChatWidget() {
               <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-forest bg-vivid" />
             </div>
             <div className="relative flex-1">
-              <p className="font-display text-sm font-bold tracking-tight text-paper">Apex</p>
+              <p className="font-display text-sm font-bold tracking-tight text-paper">Flow</p>
               <p className="flex items-center gap-1.5 text-[11px] text-paper/70">
                 {loading ? (
                   "typing…"
@@ -225,7 +225,7 @@ export function ChatWidget() {
                 }
               }}
               rows={1}
-              placeholder="Apex ko message bhejo…"
+              placeholder="Message Flow…"
               className="max-h-24 flex-1 resize-none rounded-full bg-paper/80 px-4 py-2.5 text-sm text-forest ring-1 ring-black/5 outline-none transition-shadow placeholder:text-forest/40 focus:bg-white focus:ring-2 focus:ring-vivid"
             />
             {loading ? (
@@ -255,7 +255,7 @@ export function ChatWidget() {
       {/* Toggle button */}
       <button
         onClick={toggle}
-        aria-label={open ? "Close chat" : "Chat with ApexSales assistant"}
+        aria-label={open ? "Close chat" : "Chat with SalesFlow Hub assistant"}
         className="fixed right-5 bottom-5 z-50 grid size-14 place-items-center rounded-full bg-vivid text-forest shadow-xl ring-1 ring-forest/20 transition-transform hover:scale-105"
       >
         {!open && !opened && (

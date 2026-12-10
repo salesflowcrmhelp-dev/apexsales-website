@@ -6,17 +6,17 @@ import { Reveal } from "@/components/reveal";
 export const Route = createFileRoute("/packages")({
   head: () => ({
     meta: [
-      { title: "Growth Plan ₹3,499/seat — Packages & Features — ApexSales" },
+      { title: "Workspace Packages — Starter, Growth & Pro — SalesFlow Hub" },
       {
         name: "description",
         content:
-          "Full details of the ApexSales Growth plan at ₹3,499 per seat: team packages, every feature included, and book a demo in one click.",
+          "Compare SalesFlow Hub workspace plans: Starter ₹499/mo (5 seats), Growth ₹1,499/mo (15 seats), and Pro ₹2,999/mo (30 seats). 7-day free trial.",
       },
-      { property: "og:title", content: "Growth Plan ₹3,499/seat — Packages & Features — ApexSales" },
+      { property: "og:title", content: "Workspace Packages — SalesFlow Hub" },
       {
         property: "og:description",
         content:
-          "Full details of the ApexSales Growth plan at ₹3,499 per seat: team packages, every feature included, and book a demo in one click.",
+          "Compare SalesFlow Hub workspace plans: Starter ₹499/mo, Growth ₹1,499/mo, and Pro ₹2,999/mo with a 7-day free trial.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/packages" },
@@ -27,69 +27,91 @@ export const Route = createFileRoute("/packages")({
   component: PackagesPage,
 });
 
-const SEAT_RATE = 3499;
-
 const PACKAGES = [
   {
-    name: "Chhota team",
+    name: "Starter",
+    price: 499,
+    annual: "₹4,990/yr",
     seats: 5,
-    tagline: "First CRM, small team",
+    leads: "1,000 leads",
+    tagline: "First CRM for small teams",
     highlight: false,
+    bullets: [
+      "Reports & tasks workspace",
+      "Calendar follow-up views",
+      "Spreadsheet lead import",
+    ],
   },
   {
-    name: "Growing team",
-    seats: 10,
+    name: "Growth",
+    price: 1499,
+    annual: "₹14,990/yr",
+    seats: 15,
+    leads: "5,000 leads",
     tagline: "Most teams start here",
     highlight: true,
+    bullets: [
+      "Everything in Starter",
+      "Weekly automated owner reports",
+      "CSV pipeline & lead export",
+    ],
   },
   {
-    name: "Scaling team",
-    seats: 20,
-    tagline: "Bigger pipeline, full visibility",
+    name: "Pro",
+    price: 2999,
+    annual: "₹29,990/yr",
+    seats: 30,
+    leads: "20,000 leads",
+    tagline: "Full AI & scaling visibility",
     highlight: false,
+    bullets: [
+      "Everything in Growth",
+      "AI Assistant & next-best actions",
+      "Priority onboarding & support",
+    ],
   },
 ];
 
 const INCLUDED = [
   {
-    title: "Pipeline kanban",
-    desc: "Every deal as a card — stages clear at a glance, drag between stages, manager sees the whole team's pipeline in real time.",
+    title: "Pipeline kanban & table views",
+    desc: "Every deal as a card or spreadsheet row — stages clear at a glance, drag between stages, manager sees the whole team's pipeline in real time.",
   },
   {
-    title: "AI next-best-action",
+    title: "AI next-best-action (Pro)",
     desc: "For each deal, AI suggests the smartest next step — follow-up call, send a proposal, or nurture — based on stage, idle days and last activity.",
   },
   {
-    title: "Forecasting",
-    desc: "Stage-wise probabilities plus deal health turn the pipeline into a rupee forecast. By mid-month you know exactly where the quarter is heading.",
+    title: "Forecasting & deal health",
+    desc: "Stage-wise probabilities plus deal health turn the pipeline into a rupee forecast. By mid-month you know where the quarter is heading.",
   },
   {
-    title: "Activity tracking",
+    title: "Activity, tasks & calendar tracking",
     desc: "Every call, meeting, follow-up and note logged against the deal. Nothing slips through the cracks.",
   },
   {
     title: "Field updates in 30 seconds",
-    desc: "Reps update stages and notes from their phone — mobile-first, built for people on the road. WhatsApp updates fit right in.",
+    desc: "Reps update stages and notes from their phone browser — fast, mobile-friendly, built for teams on the road.",
   },
   {
-    title: "Manager dashboard",
-    desc: "Rupee value of open pipeline, win rate, average deal cycle — and deals stuck too long get highlighted automatically.",
+    title: "Manager & owner hierarchy",
+    desc: "Role-based visibility across Sales Reps, Team Leaders, Sales Heads, and Company Owners — everyone sees what they should.",
   },
   {
-    title: "Automation & reminders",
-    desc: "Follow-up reminders on WhatsApp and email, stage triggers that create tasks on their own, and stale-deal alerts before anything rots.",
+    title: "Weekly owner email reports (Growth & Pro)",
+    desc: "Automated weekly CRM snapshot sent to company owners every Monday morning in IST — pipeline totals, calls logged, and due follow-ups.",
   },
   {
     title: "Sales targets & leaderboard",
-    desc: "Monthly quotas per rep with live progress from real deals, plus a team leaderboard that keeps everyone honest — no Friday data entry.",
+    desc: "Track team progress live from real deals without Friday spreadsheet updates.",
   },
   {
     title: "Easy switch from spreadsheets",
-    desc: "Import your spreadsheet and you're live. Same-day setup, no consultants needed.",
+    desc: "Import your spreadsheet and go live the same day — no external consultants needed.",
   },
   {
-    title: "Priority support",
-    desc: "Growth teams get priority answers on WhatsApp and email, plus guided onboarding for the whole team.",
+    title: "Role security & audit trail",
+    desc: "Invite team members with expiring email links, tenant isolation, and clean data exports anytime.",
   },
 ];
 
@@ -103,29 +125,26 @@ function PackagesPage() {
       <Reveal>
         <section className="py-12 text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-moss ring-1 ring-black/5 backdrop-blur">
-            Growth plan
+            Workspace plans
           </span>
           <h1 className="mx-auto mt-5 max-w-[22ch] font-display text-3xl leading-[1.1] text-pretty sm:text-5xl">
-            ₹3,499 per seat. Everything unlocked.
+            Flat workspace pricing from ₹499/mo.
           </h1>
           <p className="mx-auto mt-5 max-w-[50ch] text-base text-moss sm:text-lg">
-            One plan, every feature — no locked modules, no surprise add-ons. Pick the package that
-            matches your team size. GST extra; annual billing saves 20%.
+            No per-seat multiplier surprises. Pick the workspace tier that fits your team — start
+            with a 7-day free trial, or save 2 months free on annual billing. GST extra.
           </p>
         </section>
       </Reveal>
 
       <section className="grid gap-4 sm:grid-cols-3">
-        {PACKAGES.map((p, i) => {
-          const total = p.seats * SEAT_RATE;
-          return (
-            <Reveal key={p.name} delay={i * 100} className="hover-lift">
-              <div
-
+        {PACKAGES.map((p, i) => (
+          <Reveal key={p.name} delay={i * 100} className="hover-lift">
+            <div
               className={`rounded-[min(1.2vw,18px)] p-6 backdrop-blur-xl ${
                 p.highlight
-                ? "relative bg-white/70 ring-1 ring-vivid/40"
-                : "bg-white/55 ring-1 ring-black/5"
+                  ? "relative bg-white/70 ring-1 ring-vivid/40"
+                  : "bg-white/55 ring-1 ring-black/5"
               }`}
             >
               {p.highlight && (
@@ -136,40 +155,33 @@ function PackagesPage() {
               <p className="font-display text-lg">{p.name}</p>
               <p className="mt-1 text-xs text-moss">{p.tagline}</p>
               <p className="mt-4 font-display text-3xl leading-none">
-                ₹{inr(total)}
+                ₹{inr(p.price)}
                 <span className="text-base text-moss">/mo</span>
               </p>
               <p className="mt-1 text-sm text-moss">
-                {p.seats} seats × ₹3,499 · GST extra
+                Up to {p.seats} seats · {p.leads} · {p.annual}
               </p>
               <ul className="mt-4 space-y-2 text-sm text-moss">
-                <li className="flex items-center gap-2">
-                  <span className="size-1.5 rounded-full bg-vivid" />
-                  Every Growth feature, full team access
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="size-1.5 rounded-full bg-vivid" />
-                  Unlimited deals & pipeline history
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="size-1.5 rounded-full bg-vivid" />
-                  Free 14-day trial, no card needed
-                </li>
+                {p.bullets.map((b) => (
+                  <li key={b} className="flex items-center gap-2">
+                    <span className="size-1.5 rounded-full bg-vivid" />
+                    {b}
+                  </li>
+                ))}
               </ul>
               <a
-                href="/#demo"
+                href="https://app.salesflowhub.cloud/signup"
                 className={`mt-5 inline-flex w-full justify-center rounded-full px-4 py-2 text-sm ring-1 ${
                   p.highlight
-                  ? "bg-vivid font-semibold text-forest ring-vivid"
-                  : "bg-white/80 font-medium text-forest ring-black/5"
+                    ? "bg-vivid font-semibold text-forest ring-vivid"
+                    : "bg-white/80 font-medium text-forest ring-black/5"
                 }`}
               >
-              Request a demo
+                Start 7-day trial
               </a>
-              </div>
-            </Reveal>
-          );
-        })}
+            </div>
+          </Reveal>
+        ))}
       </section>
 
       <Reveal>
@@ -178,7 +190,7 @@ function PackagesPage() {
             What's included
           </p>
           <h2 className="mt-2 font-display text-2xl text-pretty sm:text-3xl">
-            Every feature of the ₹3,499 plan
+            Built for Indian sales workflows
           </h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {INCLUDED.map((f, i) => (
@@ -191,11 +203,11 @@ function PackagesPage() {
             ))}
           </div>
           <p className="mt-6 text-sm text-moss">
-            Bigger org with SSO, audit logs or custom AI? That's the{" "}
-            <Link to="/pricing" className="font-semibold text-forest underline decoration-vivid underline-offset-2">
-              Scale plan
-            </Link>
-            — custom pricing, talk to us.
+            Need more than 30 seats or 20,000 leads?{" "}
+            <Link to="/" hash="demo" className="font-semibold text-forest underline decoration-vivid underline-offset-2">
+              Book a demo
+            </Link>{" "}
+            and we'll tailor a custom workspace plan.
           </p>
         </section>
       </Reveal>
@@ -206,8 +218,8 @@ function PackagesPage() {
             See it before you decide — 15 minute demo
           </h2>
           <p className="mx-auto mt-3 max-w-[48ch] text-sm text-white/80 sm:text-base">
-            A live walkthrough tailored to your team size and pipeline. Free to start, no credit card
-            required.
+            A live walkthrough tailored to your team size and pipeline. 7-day free trial, no credit
+            card required.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <a

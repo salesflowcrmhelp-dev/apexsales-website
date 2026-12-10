@@ -5,17 +5,17 @@ import { PageShell } from "@/components/site";
 export const Route = createFileRoute("/compare")({
   head: () => ({
     meta: [
-      { title: "Why ApexSales — ApexSales" },
+      { title: "Why SalesFlow Hub — SalesFlow Hub" },
       {
         name: "description",
         content:
-          "See how ApexSales compares to managing sales in spreadsheets or heavyweight traditional CRMs — simple for reps, powerful for managers.",
+          "See how SalesFlow Hub compares to managing sales in spreadsheets or heavyweight traditional CRMs — simple for reps, powerful for managers.",
       },
-      { property: "og:title", content: "Why ApexSales — ApexSales" },
+      { property: "og:title", content: "Why SalesFlow Hub — SalesFlow Hub" },
       {
         property: "og:description",
         content:
-          "ApexSales vs spreadsheets and traditional CRMs — simple for reps, powerful for managers, built for Indian sales teams.",
+          "SalesFlow Hub vs spreadsheets and traditional CRMs — simple for reps, powerful for managers, built for Indian sales teams.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/compare" },
@@ -72,14 +72,14 @@ const ROWS: {
     feature: "Price for a 10-person team",
     sheets: "Free, until one mistake costs a deal",
     legacy: "Expensive seats plus annual commitments",
-    apex: "Free to start, ₹3,499/seat as you grow",
+    apex: "7-day trial, Growth ₹1,499/mo for up to 15 seats",
   },
 ];
 
 const SWITCH_REASONS = [
   {
     title: "Reps actually use it",
-    copy: "Most CRMs fail because reps stop updating them. ApexSales asks for 30 seconds of input and does the heavy lifting — summaries, notes, next steps — with AI.",
+    copy: "Most CRMs fail because reps stop updating them. SalesFlow Hub asks for 30 seconds of input and does the heavy lifting — summaries, notes, next steps — with AI.",
   },
   {
     title: "Managers see everything",
@@ -124,7 +124,7 @@ function ComparePage() {
     <PageShell>
       <section className="pt-14 pb-10 text-center">
         <Reveal>
-          <span className="eyebrow">Why ApexSales</span>
+          <span className="eyebrow">Why SalesFlow Hub</span>
         </Reveal>
         <Reveal delay={80}>
           <h1 className="mx-auto mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">
@@ -135,7 +135,7 @@ function ComparePage() {
         <Reveal delay={140}>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-moss sm:text-lg">
             If your pipeline lives in spreadsheets or a heavyweight CRM nobody
-            updates, here is exactly where ApexSales differs — no marketing
+            updates, here is exactly where SalesFlow Hub differs — no marketing
             fluff.
           </p>
         </Reveal>
@@ -162,7 +162,7 @@ function ComparePage() {
                   </th>
                   <th className="w-[26%] rounded-t-xl bg-forest/5 px-4 py-4">
                     <span className="text-xs font-semibold tracking-wide text-forest uppercase">
-                      ApexSales
+                      SalesFlow Hub
                     </span>
                   </th>
                 </tr>
@@ -231,7 +231,7 @@ function ComparePage() {
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-base text-paper/80">
               Book a 20-minute demo and we'll map your current spreadsheet or
-              CRM onto ApexSales live — you judge the difference.
+              CRM onto SalesFlow Hub live — you judge the difference.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
               <Link
@@ -249,7 +249,7 @@ function ComparePage() {
               </Link>
             </div>
             <p className="mt-5 text-xs text-paper/60">
-              Free to start · No credit card required
+              7-day free trial · No credit card required
             </p>
           </div>
         </Reveal>

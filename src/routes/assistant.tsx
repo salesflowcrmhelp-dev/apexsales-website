@@ -4,12 +4,12 @@ import { useRef, useState } from "react";
 export const Route = createFileRoute("/assistant")({
   head: () => ({
     meta: [
-      { title: "Next Best Actions — ApexSales" },
+      { title: "Next Best Actions — SalesFlow Hub" },
       {
         name: "description",
-        content: "Share deal notes and pipeline updates; ApexSales AI ranks your next best actions by priority.",
+        content: "Share deal notes and pipeline updates; SalesFlow Hub AI ranks your next best actions by priority.",
       },
-      { property: "og:title", content: "Next Best Actions — ApexSales" },
+      { property: "og:title", content: "Next Best Actions — SalesFlow Hub" },
       {
         property: "og:description",
         content: "AI-prioritised next steps for sales managers, from your own deal notes.",
@@ -94,8 +94,8 @@ function Assistant() {
     <div className="min-h-screen bg-paper font-body text-forest">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
         <Link to="/" className="flex items-center gap-2">
-          <span className="grid size-8 place-items-center rounded-lg bg-forest font-display text-lg text-paper">A</span>
-          <span className="font-display text-xl">ApexSales</span>
+          <span className="grid size-8 place-items-center rounded-lg bg-forest font-display text-lg text-paper">S</span>
+          <span className="font-display text-xl">SalesFlow Hub</span>
         </Link>
         <span className="rounded-full bg-white/60 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-moss ring-1 ring-black/5">
           Next best actions
@@ -118,7 +118,7 @@ function Assistant() {
             value={pipeline}
             onChange={(e) => setPipeline(e.target.value)}
             rows={5}
-            placeholder="Northwind moved to Negotiation ($120k). Q3 gap: $300k..."
+            placeholder="Northwind moved to Negotiation (₹12L). Quarter gap: ₹30L..."
             className="mt-2 w-full rounded-xl bg-paper/80 p-3 text-sm ring-1 ring-black/5 outline-none focus:ring-vivid"
           />
           <div className="mt-5 flex gap-3">

@@ -5,13 +5,13 @@ import { Reveal } from "@/components/reveal";
 export const Route = createFileRoute("/guides")({
   head: () => ({
     meta: [
-      { title: "Sales Guides & Resources — ApexSales" },
+      { title: "Sales Guides & Resources — SalesFlow Hub" },
       {
         name: "description",
         content:
           "Practical guides for Indian sales teams: moving off spreadsheets, weekly pipeline reviews, honest forecasting, and field follow-ups that never slip.",
       },
-      { property: "og:title", content: "Sales Guides & Resources — ApexSales" },
+      { property: "og:title", content: "Sales Guides & Resources — SalesFlow Hub" },
       {
         property: "og:description",
         content: "Free playbooks for sales managers — pipeline hygiene, forecasting and follow-up discipline.",
@@ -228,7 +228,7 @@ function Guides() {
         <section className="rounded-[22px] bg-forest p-10 text-center shadow-2xl">
           <h2 className="font-display text-3xl text-paper">Put the guides into practice</h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-paper/80">
-            ApexSales gives your team the pipeline visibility, follow-up reminders and honest
+            SalesFlow Hub gives your team the pipeline visibility, follow-up reminders and honest
             forecasting these guides describe — free to start.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -246,7 +246,7 @@ function Guides() {
               See pricing
             </Link>
           </div>
-          <p className="mt-4 text-xs text-paper/60">Free to start · No credit card required</p>
+          <p className="mt-4 text-xs text-paper/60">7-day free trial · No credit card required</p>
         </section>
       </Reveal>
       </div>

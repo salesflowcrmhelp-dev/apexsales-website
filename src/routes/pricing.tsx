@@ -7,17 +7,17 @@ import { Reveal } from "@/components/reveal";
 export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
-      { title: "Pricing — ApexSales" },
+      { title: "Pricing — SalesFlow Hub" },
       {
         name: "description",
         content:
-          "Simple, transparent pricing in Indian rupees. Start free, grow at ₹3,499 per seat, or talk to us about Scale.",
+          "Simple, transparent workspace pricing in Indian rupees. 7-day free trial, Starter ₹499/mo, Growth ₹1,499/mo, Pro ₹2,999/mo.",
       },
-      { property: "og:title", content: "Pricing — ApexSales" },
+      { property: "og:title", content: "Pricing — SalesFlow Hub" },
       {
         property: "og:description",
         content:
-          "Simple, transparent pricing in Indian rupees. Start free, grow at ₹3,499 per seat, or talk to us about Scale.",
+          "Simple, transparent workspace pricing in Indian rupees. 7-day free trial, Starter ₹499/mo, Growth ₹1,499/mo, Pro ₹2,999/mo.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/pricing" },
@@ -31,65 +31,75 @@ export const Route = createFileRoute("/pricing")({
 const PLANS = [
   {
     name: "Starter",
-    price: "₹0",
-    period: "/mo",
-    tagline: "For small teams getting organised",
-    features: ["5 seats", "Core pipeline", "30-day history", "Email support"],
-    cta: "Start free",
+    price: "₹499",
+    period: "/mo · ₹4,990/yr",
+    tagline: "Up to 5 seats · 1,000 leads",
+    features: [
+      "Core pipeline, tasks & calendar",
+      "Reports workspace & lead import",
+      "Role-based team access",
+      "Email support",
+    ],
+    cta: "Start 7-day trial",
+    href: "https://app.salesflowhub.cloud/signup",
     highlighted: false,
   },
   {
     name: "Growth",
-    price: "₹3,499",
-    period: "/seat/mo",
-    tagline: "For teams that live in their pipeline",
+    price: "₹1,499",
+    period: "/mo · ₹14,990/yr",
+    tagline: "Up to 15 seats · 5,000 leads",
     features: [
-      "Unlimited seats",
-      "AI insights & deal health",
-      "Advanced forecasting",
-      "Activity auto-capture",
+      "Everything in Starter",
+      "Weekly automated owner reports",
+      "CSV exports & activity views",
       "Priority support",
     ],
-    cta: "Start free trial",
+    cta: "Start 7-day trial",
+    href: "https://app.salesflowhub.cloud/signup",
     highlighted: true,
   },
   {
-    name: "Scale",
-    price: "Custom",
-    period: "",
-    tagline: "For enterprises with complex motions",
+    name: "Pro",
+    price: "₹2,999",
+    period: "/mo · ₹29,990/yr",
+    tagline: "Up to 30 seats · 20,000 leads",
     features: [
-      "SSO & audit logs",
-      "Dedicated support",
-      "Custom AI models",
-      "Security review & SLA",
-      "Onboarding assistance",
+      "Everything in Growth",
+      "AI insights & next-best actions",
+      "Team leaderboards & forecasting",
+      "Dedicated onboarding",
     ],
-    cta: "Book demo",
+    cta: "Start 7-day trial",
+    href: "https://app.salesflowhub.cloud/signup",
     highlighted: false,
   },
 ];
 
 const FAQS = [
   {
-    q: "Is there a free trial for Growth?",
-    a: "Yes — 14 days, no card required. You keep your data if you decide not to continue.",
+    q: "Is there a free trial?",
+    a: "Yes — every new workspace starts with a 7-day free trial with full access, no card required. You keep your data if you upgrade.",
   },
   {
-    q: "Do you offer discounts for startups?",
-    a: "Early-stage startups (under 2 years, under ₹5 Cr raised) get 50% off Growth for the first year.",
+    q: "Are these prices per seat or per workspace?",
+    a: "All three plans are flat workspace prices per month: Starter ₹499 (up to 5 seats), Growth ₹1,499 (up to 15 seats), and Pro ₹2,999 (up to 30 seats).",
   },
   {
     q: "Can I pay annually?",
-    a: "Annual billing saves you 20% on Growth. Scale contracts are annual by default.",
+    a: "Yes — annual billing saves you 2 months free: ₹4,990/yr for Starter, ₹14,990/yr for Growth, and ₹29,990/yr for Pro.",
   },
   {
     q: "What happens to my data if I cancel?",
-    a: "You can export everything — deals, notes, activities — anytime. After cancellation we keep data for 30 days, then delete it permanently.",
+    a: "You can export your deals and pipeline history anytime. After cancellation we retain data briefly for recovery before deletion.",
   },
   {
     q: "Is GST included?",
-    a: "Prices shown are exclusive of GST. Applicable GST is added at checkout for Indian customers.",
+    a: "Prices shown are exclusive of GST. Applicable GST is added on invoices for Indian businesses.",
+  },
+  {
+    q: "Need more than 30 seats?",
+    a: "Book a demo from the home page and we'll configure custom seat and lead quotas for your organisation.",
   },
 ];
 
@@ -106,15 +116,15 @@ function PricingPage() {
             Pricing
           </span>
           <h1 className="mx-auto mt-5 max-w-[22ch] font-display text-3xl leading-[1.1] text-pretty sm:text-5xl">
-            Simple pricing, in rupees, no surprises.
+            Simple workspace pricing, in rupees.
           </h1>
           <span
             className="anim-bar mx-auto mt-5 block h-1.5 w-16 rounded-full bg-vivid"
             style={{ "--bar-w": "4rem", ...delayStyle(0.25) } as CSSProperties}
           />
-          <p className="anim-fade mx-auto mt-5 max-w-[48ch] text-base text-moss sm:text-lg" style={delayStyle(0.35)}>
-            Start free and upgrade when your team grows. Every plan includes unlimited deals and
-            pipeline history exports.
+          <p className="anim-fade mx-auto mt-5 max-w-[50ch] text-base text-moss sm:text-lg" style={delayStyle(0.35)}>
+            Flat monthly workspace plans for your whole sales team — start with a 7-day free trial,
+            save 2 months on annual billing.
           </p>
         </Reveal>
       </section>
@@ -175,7 +185,7 @@ function PricingPage() {
                 ))}
               </ul>
               <a
-                href="#faq"
+                href={plan.href}
                 className={`anim-pop mt-6 inline-flex w-full justify-center rounded-2xl px-4 py-3.5 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 ${
                   plan.highlighted
                     ? "bg-vivid text-forest shadow-[0_10px_22px_-6px_rgba(43,217,110,0.5)] hover:shadow-[0_14px_28px_-6px_rgba(43,217,110,0.65)] hover:brightness-105"
@@ -193,12 +203,12 @@ function PricingPage() {
       <section className="mt-8 rounded-[min(1.2vw,18px)] bg-white/55 p-6 text-center ring-1 ring-black/5 backdrop-blur-lg">
         <Reveal>
           <p className="text-sm text-moss">
-            Want the full Growth plan breakdown?{" "}
+            Want the full feature & quota breakdown?{" "}
             <Link
               to="/packages"
               className="font-semibold text-forest underline decoration-vivid underline-offset-2 transition-colors hover:text-vivid"
             >
-              See packages & features →
+              Compare packages & features →
             </Link>
           </p>
         </Reveal>
