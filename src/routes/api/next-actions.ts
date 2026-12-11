@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createOpenAI } from "@ai-sdk/openai";
-import { streamText } from "ai";
 import { z } from "zod";
+import { streamAiTextResponse } from "@/lib/ai-provider";
 import { enforceApiGuard, readJsonBodyBounded, safeJsonError } from "@/lib/api-security";
 
 const Body = z.object({
@@ -34,39 +33,16 @@ export const Route = createFileRoute("/api/next-actions")({
           return safeJsonError("Please add some deal notes first.", 400);
         }
 
-        const apiKey = process.env["LOVABLE_API_KEY"];
-        if (!apiKey) return safeJsonError("AI assistant is temporarily unavailable.", 503);
-
         try {
-          const provider = createOpenAI({
-            baseURL: "https://ai.gateway.lovable.dev/v1",
-            apiKey,
-            headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
-          });
           const { notes, pipeline } = parsed.data;
-          const result = streamText({
-            model: provider.responses("openai/gpt-6-astra"),
+          const response = streamAiTextResponse({
             system: SYSTEM,
             prompt: `DEAL NOTES:\n${notes}\n\nPIPELINE UPDATES:\n${pipeline || "(none)"}`,
             abortSignal: request.signal,
-            maxRetries: 0,
-            providerOptions: {
-              openai: {
-                forceReasoning: true,
-                reasoningEffort: "low",
-                reasoningSummary: "auto",
-                store: false,
-                include: ["reasoning.encrypted_content"],
-              },
-            },
-            onError: () => console.error("next-actions stream error"),
+            logLabel: "next-actions",
           });
-          return result.toTextStreamResponse({
-            headers: {
-              "Cache-Control": "no-cache, no-transform",
-              "X-Content-Type-Options": "nosniff",
-            },
-          });
+          if (!response) return safeJsonError("AI assistant is temporarily unavailable.", 503);
+          return response;
         } catch {
           return safeJsonError("AI assistant is temporarily unavailable.", 502);
         }
