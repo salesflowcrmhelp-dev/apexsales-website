@@ -35,14 +35,14 @@ export const Route = createFileRoute("/api/next-actions")({
 
         try {
           const { notes, pipeline } = parsed.data;
-          const response = streamAiTextResponse({
+          const aiRes = await streamAiTextResponse({
             system: SYSTEM,
             prompt: `DEAL NOTES:\n${notes}\n\nPIPELINE UPDATES:\n${pipeline || "(none)"}`,
             abortSignal: request.signal,
             logLabel: "next-actions",
           });
-          if (!response) return safeJsonError("AI assistant is temporarily unavailable.", 503);
-          return response;
+          if (!aiRes.ok) return safeJsonError(aiRes.message, aiRes.status);
+          return aiRes.response;
         } catch {
           return safeJsonError("AI assistant is temporarily unavailable.", 502);
         }

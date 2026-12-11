@@ -74,7 +74,7 @@ export const Route = createFileRoute("/api/ask")({
         }
 
         try {
-          const response = streamAiTextResponse({
+          const aiRes = await streamAiTextResponse({
             system: SYSTEM,
             messages: parsed.data.messages.map((m) => ({
               role: m.role === "user" ? ("user" as const) : ("assistant" as const),
@@ -83,8 +83,8 @@ export const Route = createFileRoute("/api/ask")({
             abortSignal: request.signal,
             logLabel: "ask",
           });
-          if (!response) return safeJsonError("AI assistant is temporarily unavailable.", 503);
-          return response;
+          if (!aiRes.ok) return safeJsonError(aiRes.message, aiRes.status);
+          return aiRes.response;
         } catch {
           return safeJsonError("AI assistant is temporarily unavailable.", 502);
         }
