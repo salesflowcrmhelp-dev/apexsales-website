@@ -34,6 +34,7 @@ export function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
   const [opened, setOpened] = useState(false);
+  const [calloutDismissed, setCalloutDismissed] = useState(false);
   const [animRunId, setAnimRunId] = useState(0);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -363,11 +364,47 @@ export function ChatWidget() {
         </div>
       )}
 
+      {/* Robot prompt callout ("Hey, I'm here!") */}
+      {!open && !opened && !calloutDismissed && (
+        <div
+          role="region"
+          aria-label="Assistant greeting"
+          className="chat-callout fixed right-[5.25rem] bottom-6 z-50 flex items-center gap-1 rounded-2xl rounded-br-sm bg-white py-1.5 pr-1.5 pl-3 shadow-lg ring-1 ring-forest/15"
+        >
+          <button
+            type="button"
+            onClick={openPanel}
+            className="flex items-center gap-1.5 rounded-xl px-1 py-1 text-left text-xs font-semibold whitespace-nowrap text-forest transition-colors hover:text-moss focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+          >
+            <span className="size-2 shrink-0 rounded-full bg-vivid" aria-hidden />
+            <span>Hey, I'm here!</span>
+            <span aria-hidden className="chat-wave inline-block">
+              👋
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setCalloutDismissed(true)}
+            aria-label="Dismiss assistant greeting"
+            className="grid size-6 shrink-0 place-items-center rounded-full text-forest/50 transition-colors hover:bg-mist hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-forest"
+          >
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" className="size-3">
+              <path d="M4 4l8 8M12 4l-8 8" strokeLinecap="round" />
+            </svg>
+          </button>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 -right-1.5 size-3 -translate-y-1/2 rotate-45 rounded-[1px] border-t border-r border-forest/15 bg-white"
+          />
+        </div>
+      )}
+
       {/* Toggle button */}
       <button
+        type="button"
         onClick={toggle}
         aria-label={open ? "Close chat" : "Chat with SalesFlow Hub assistant"}
-        className="fixed right-5 bottom-5 z-50 grid size-14 place-items-center rounded-full bg-vivid text-forest shadow-xl ring-1 ring-forest/20 transition-transform hover:scale-105"
+        className="chat-launcher fixed right-5 bottom-5 z-50 grid size-14 place-items-center rounded-full bg-vivid text-forest shadow-xl ring-1 ring-forest/20 transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-forest"
       >
         {!open && !opened && (
           <span
@@ -380,8 +417,36 @@ export function ChatWidget() {
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         ) : (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-6">
-            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden className="chat-bot-peek size-12 -translate-y-[3px] overflow-visible">
+            {/* Antenna */}
+            <line x1="32" y1="9" x2="32" y2="17" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
+            <circle cx="32" cy="7" r="4" fill="#ffffff" stroke="currentColor" strokeWidth="2.5" />
+            {/* Waving robot arm */}
+            <g className="chat-bot-arm">
+              <path
+                d="M16 41 C10 38, 7 32, 8 25"
+                stroke="currentColor"
+                strokeWidth="3.8"
+                strokeLinecap="round"
+              />
+              <circle cx="8" cy="23" r="3.4" fill="#ffffff" stroke="currentColor" strokeWidth="2.2" />
+            </g>
+            {/* Right arm */}
+            <path d="M48 41 C52 43, 54 47, 52 51" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" />
+            {/* Robot torso emerging from button */}
+            <rect x="20" y="42" width="24" height="14" rx="7" fill="currentColor" />
+            {/* Robot head & dark visor */}
+            <rect x="15" y="16" width="34" height="26" rx="10" fill="currentColor" />
+            <rect x="19" y="20" width="26" height="16" rx="6" fill="#0d261a" />
+            {/* Glowing eyes & smile */}
+            <rect x="24" y="25" width="4.5" height="6" rx="2.2" fill="#3be27a" className="chat-bot-eye" />
+            <rect x="35.5" y="25" width="4.5" height="6" rx="2.2" fill="#3be27a" className="chat-bot-eye" />
+            <path
+              d="M27.5 33.5 Q32 36.2 36.5 33.5"
+              stroke="#3be27a"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
           </svg>
         )}
       </button>
