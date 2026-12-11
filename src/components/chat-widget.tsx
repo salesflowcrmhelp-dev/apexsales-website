@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import logoMark from "@/assets/logo-mark.png";
 
@@ -11,18 +11,37 @@ const SUGGESTIONS: { emoji: string; text: string }[] = [
   { emoji: "🗓️", text: "How do I book a demo?" },
 ];
 
-const GREETING =
-  "Hey! 👋 I'm Flow — the SalesFlow Hub assistant. Ask me anything about the product, plans, or setup. How can I help?";
+let supportsDisplayTransition: boolean | undefined;
+
+function canTransitionDisplay(): boolean {
+  if (typeof window === "undefined" || typeof document === "undefined") return false;
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    supportsDisplayTransition = false;
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransition;
+}
 
 export function ChatWidget() {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const [opened, setOpened] = useState(false);
+  const [animRunId, setAnimRunId] = useState(0);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const panelRef = useRef<HTMLDivElement | null>(null);
 
   // Auto-scroll to the newest message while the chat is open.
   useEffect(() => {
@@ -30,6 +49,68 @@ export function ChatWidget() {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, open, loading]);
+
+  const closePanel = useCallback(() => {
+    if (!open && !closing) return;
+    setOpen(false);
+    if (canTransitionDisplay()) {
+      setClosing(false);
+      return;
+    }
+    setClosing(true);
+  }, [open, closing]);
+
+  // Complete fallback exit transition for browsers without discrete display transitions.
+  useEffect(() => {
+    if (!closing) return;
+    let cancelled = false;
+    const el = panelRef.current;
+
+    const finish = async () => {
+      if (!el || typeof el.getAnimations !== "function") {
+        if (!cancelled) setClosing(false);
+        return;
+      }
+      await new Promise((r) => requestAnimationFrame(() => r(undefined)));
+      const animations = el.getAnimations();
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => setTimeout(r, 320)),
+        ]);
+      }
+      if (!cancelled) setClosing(false);
+    };
+
+    void finish();
+    return () => {
+      cancelled = true;
+    };
+  }, [closing]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closePanel();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, closePanel]);
+
+  function openPanel() {
+    setClosing(false);
+    setOpened(true);
+    setOpen(true);
+    setAnimRunId((n) => n + 1);
+  }
+
+  function toggle() {
+    if (open) {
+      closePanel();
+    } else {
+      openPanel();
+    }
+  }
 
   async function send(text: string) {
     const content = text.trim();
@@ -83,29 +164,36 @@ export function ChatWidget() {
     }
   }
 
-  function toggle() {
-    setOpen((o) => !o);
-    setOpened(true);
-  }
-
   const last = messages[messages.length - 1];
+  const closingAttr = closing ? { "data-closing": "" } : {};
 
   return (
     <>
       {/* Panel */}
-      {open && (
+      {opened && (
         <div
+          ref={panelRef}
           role="dialog"
           aria-label="SalesFlow Hub assistant chat"
-          className="chat-pop fixed right-4 bottom-[5.75rem] z-50 flex h-[32rem] max-h-[calc(100dvh-7rem)] w-[min(92vw,23rem)] flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10"
+          hidden={!open && !closing}
+          {...closingAttr}
+          className="chat-panel fixed right-4 bottom-[5.75rem] z-50 h-[32rem] max-h-[calc(100dvh-7rem)] w-[min(92vw,23rem)] flex-col overflow-hidden rounded-3xl bg-white shadow-2xl ring-1 ring-black/10"
         >
           {/* Header */}
-          <div className="relative flex items-center gap-3 bg-gradient-to-br from-forest via-forest to-moss px-4 py-3.5">
+          <div className="relative flex items-center gap-3 overflow-hidden bg-gradient-to-br from-forest via-forest to-moss px-4 py-3.5">
+            <div
+              key={`sheen-${animRunId}`}
+              aria-hidden
+              className="chat-sheen pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+            />
             <div
               aria-hidden
               className="pointer-events-none absolute -right-6 -top-8 size-24 rounded-full bg-vivid/25 blur-2xl"
             />
-            <div className="relative rounded-xl bg-white/10 p-1 ring-1 ring-white/25">
+            <div
+              key={`avatar-${animRunId}`}
+              className="chat-avatar-in relative rounded-xl bg-white/10 p-1 ring-1 ring-white/25"
+            >
               <img src={logoMark} alt="" width={28} height={28} className="size-7 rounded-lg" />
               <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-forest bg-vivid" />
             </div>
@@ -126,7 +214,7 @@ export function ChatWidget() {
               </p>
             </div>
             <button
-              onClick={() => setOpen(false)}
+              onClick={closePanel}
               aria-label="Close chat"
               className="rounded-full p-1.5 text-paper/80 transition-colors hover:bg-white/10 hover:text-paper"
             >
@@ -142,20 +230,30 @@ export function ChatWidget() {
             className="chat-scroll flex-1 space-y-3 overflow-y-auto bg-paper/60 px-4 py-4"
           >
             {/* Greeting card */}
-            <div className="mr-6 rounded-2xl rounded-tl-md bg-white p-3.5 text-sm leading-relaxed text-forest ring-1 ring-black/5">
-              <p className="whitespace-pre-wrap">{GREETING}</p>
+            <div
+              key={`greeting-${animRunId}`}
+              className="chat-msg-bot mr-6 rounded-2xl rounded-tl-md bg-white p-3.5 text-sm leading-relaxed text-forest ring-1 ring-black/5"
+            >
+              <p className="whitespace-pre-wrap">
+                Hey!{" "}
+                <span aria-hidden className="chat-wave inline-block">
+                  👋
+                </span>{" "}
+                I'm Flow — the SalesFlow Hub assistant. Ask me anything about the product, plans, or setup. How can I
+                help?
+              </p>
             </div>
             {messages.map((m, i) =>
               m.role === "user" ? (
                 <div
                   key={i}
-                  className="chat-in ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-vivid px-3.5 py-2.5 text-sm font-medium leading-relaxed text-forest shadow-sm"
+                  className="chat-msg-user ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-vivid px-3.5 py-2.5 text-sm font-medium leading-relaxed text-forest shadow-sm"
                 >
                   <p className="whitespace-pre-wrap">{m.content}</p>
                 </div>
               ) : (
                 m.content && (
-                  <div key={i} className="chat-in flex items-end gap-2">
+                  <div key={i} className="chat-msg-bot flex items-end gap-2">
                     <img
                       src={logoMark}
                       alt=""
@@ -173,7 +271,7 @@ export function ChatWidget() {
               ),
             )}
             {loading && (!last || !last.content) && (
-              <div className="chat-in flex items-end gap-2">
+              <div className="chat-msg-bot flex items-end gap-2">
                 <img
                   src={logoMark}
                   alt=""
@@ -182,28 +280,35 @@ export function ChatWidget() {
                   className="mb-0.5 size-[22px] shrink-0 rounded-md ring-1 ring-black/10"
                 />
                 <div className="flex w-fit items-center gap-1.5 rounded-2xl rounded-tl-md bg-white px-3.5 py-3 ring-1 ring-black/5">
-                  <span className="size-1.5 animate-bounce rounded-full bg-moss [animation-delay:-0.3s]" />
-                  <span className="size-1.5 animate-bounce rounded-full bg-moss [animation-delay:-0.15s]" />
-                  <span className="size-1.5 animate-bounce rounded-full bg-moss" />
+                  <span className="chat-dot size-1.5 rounded-full bg-moss" />
+                  <span className="chat-dot size-1.5 rounded-full bg-moss" />
+                  <span className="chat-dot size-1.5 rounded-full bg-moss" />
                 </div>
               </div>
             )}
             {messages.length === 0 && (
-              <div className="flex flex-wrap gap-2 pt-1">
+              <div key={`suggestions-${animRunId}`} className="flex flex-wrap gap-2 pt-1">
                 {SUGGESTIONS.map((s) => (
                   <button
                     key={s.text}
                     onClick={() => send(s.text)}
-                    className="flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-forest ring-1 ring-black/5 transition-all hover:-translate-y-0.5 hover:ring-2 hover:ring-vivid hover:shadow-sm"
+                    className="chat-stagger-item group flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-forest ring-1 ring-black/5 transition-all hover:-translate-y-0.5 hover:ring-2 hover:ring-vivid hover:shadow-sm"
                   >
-                    <span aria-hidden>{s.emoji}</span>
+                    <span
+                      aria-hidden
+                      className="inline-block transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-125"
+                    >
+                      {s.emoji}
+                    </span>
                     {s.text}
                   </button>
                 ))}
               </div>
             )}
             {error && (
-              <p className="rounded-lg bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive">{error}</p>
+              <p className="chat-in rounded-lg bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive">
+                {error}
+              </p>
             )}
           </div>
 
@@ -241,9 +346,15 @@ export function ChatWidget() {
                 type="submit"
                 disabled={!input.trim()}
                 aria-label="Send message"
-                className="grid size-10 shrink-0 place-items-center rounded-full bg-vivid text-forest shadow-sm ring-1 ring-forest/15 transition-all hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
+                className="group grid size-10 shrink-0 place-items-center rounded-full bg-vivid text-forest shadow-sm ring-1 ring-forest/15 transition-all hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="size-4">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 group-disabled:translate-x-0"
+                >
                   <path d="m5 12 14 0M12 5l7 7-7 7" />
                 </svg>
               </button>
