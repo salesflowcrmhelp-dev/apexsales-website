@@ -35,8 +35,8 @@ const SECTIONS = [
     copy: "Your data powers the product: pipeline views, forecasts, and AI insights for your team only. AI models are trained per-customer — your deal data is never used to improve models for other customers.",
   },
   {
-    title: "Where it's stored",
-    copy: "Data is encrypted in transit (TLS 1.3) and at rest (AES-256). Primary storage is in Indian data centres, with encrypted backups in a second region.",
+    title: "Storage and recovery",
+    copy: "We use Supabase to store CRM records. Scheduled project backups are currently unavailable. Company owners can recover deleted leads from the Recycle Bin for 30 days.",
   },
   {
     title: "Who can access it",
@@ -44,7 +44,7 @@ const SECTIONS = [
   },
   {
     title: "Your rights",
-    copy: "Export or delete your data anytime from settings. On account deletion, all data is removed within 30 days, including from backups. For any request, write to hello@salesflowhub.cloud or salesflowcrmhelp@gmail.com.",
+    copy: "To request a copy of your data, corrections, or account deletion, write to hello@salesflowhub.cloud or salesflowcrmhelp@gmail.com.",
   },
   {
     title: "Cookies & analytics",

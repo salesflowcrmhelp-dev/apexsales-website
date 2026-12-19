@@ -456,8 +456,8 @@ const TRUST_ITEMS = [
     ),
   },
   {
-    title: "Always available",
-    copy: "Automatic backups, multi-zone redundancy and 99.9% uptime — your forecast is never locked out.",
+    title: "Deleted lead recovery",
+    copy: "Company owners can restore deleted leads from the Recycle Bin for 30 days. This covers individual leads only.",
     icon: (
       <path d="M4 6h16v12H4V6zM2 6h20M8 21h8" />
     ),
@@ -517,7 +517,7 @@ function SecurityTrust() {
             <span className="size-1.5 rounded-full bg-vivid" /> 256-bit encryption
           </span>
           <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-vivid" /> Daily backups
+            <span className="size-1.5 rounded-full bg-vivid" /> 30-day lead recovery
           </span>
           <span className="flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-vivid" /> 99.9% uptime target
