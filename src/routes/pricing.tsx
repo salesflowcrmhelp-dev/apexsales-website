@@ -40,7 +40,7 @@ const PLANS = [
       "Role-based team access",
       "Email support",
     ],
-    cta: "Start 7-day trial",
+    cta: "Start 7-day Starter trial",
     href: "https://app.salesflowhub.cloud/signup",
     highlighted: false,
   },
@@ -55,7 +55,7 @@ const PLANS = [
       "CSV exports & activity views",
       "Priority support",
     ],
-    cta: "Start 7-day trial",
+    cta: "Start 7-day Starter trial",
     href: "https://app.salesflowhub.cloud/signup",
     highlighted: true,
   },
@@ -70,7 +70,7 @@ const PLANS = [
       "Team leaderboards & forecasting",
       "Dedicated onboarding",
     ],
-    cta: "Start 7-day trial",
+    cta: "Start 7-day Starter trial",
     href: "https://app.salesflowhub.cloud/signup",
     highlighted: false,
   },
@@ -79,7 +79,7 @@ const PLANS = [
 const FAQS = [
   {
     q: "Is there a free trial?",
-    a: "Yes — every new workspace starts with a 7-day free trial with full access, no card required. You keep your data if you upgrade.",
+    a: "Yes. New workspaces get 7 days on Starter with up to 5 seats and 1,000 leads. No card is required. CSV exports, weekly email reports and AI tools are not included in the trial. You keep your data if you upgrade.",
   },
   {
     q: "Are these prices per seat or per workspace?",
@@ -123,7 +123,7 @@ function PricingPage() {
             style={{ "--bar-w": "4rem", ...delayStyle(0.25) } as CSSProperties}
           />
           <p className="anim-fade mx-auto mt-5 max-w-[50ch] text-base text-moss sm:text-lg" style={delayStyle(0.35)}>
-            Flat monthly workspace plans for your whole sales team — start with a 7-day free trial,
+            Flat monthly workspace plans for your whole sales team — start with a 7-day Starter trial,
             save 2 months on annual billing.
           </p>
         </Reveal>
