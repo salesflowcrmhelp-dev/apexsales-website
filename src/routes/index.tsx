@@ -428,43 +428,43 @@ function Stats() {
 
 const TRUST_ITEMS = [
   {
-    title: "Encrypted everywhere",
-    copy: "Data is encrypted in transit and at rest, end to end. Nothing travels or sits unencrypted.",
+    title: "Secure connections",
+    copy: "Your browser connects to SalesFlow Hub over HTTPS. Database backups are encrypted before upload.",
     icon: (
       <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" />
     ),
   },
   {
     title: "Your data stays yours",
-    copy: "Your pipeline never trains models for other customers. Export everything as CSV anytime.",
+    copy: "You retain your rights to your CRM records. Contact support for help with available exports.",
     icon: (
       <path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
     ),
   },
   {
     title: "Role-based access",
-    copy: "Reps see their deals, managers see the whole pipeline. Granular roles keep data in the right hands.",
+    copy: "Workspace roles control which leads, team reports and settings each person can see.",
     icon: (
       <path d="M7 11V8a5 5 0 0110 0v3M5 11h14v9H5v-9z" />
     ),
   },
   {
-    title: "Hosted in India",
-    copy: "Infrastructure and data residency built for Indian compliance, aligned with DPDP principles.",
+    title: "Database location",
+    copy: "The primary CRM database is hosted by Supabase in Tokyo, Japan.",
     icon: (
       <path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c-4 4.5-4 13.5 0 18M12 3c4 4.5 4 13.5 0 18" />
     ),
   },
   {
-    title: "Always available",
-    copy: "Automatic backups, multi-zone redundancy and 99.9% uptime — your forecast is never locked out.",
+    title: "Daily database backups",
+    copy: "We schedule daily database backups and verify the encrypted upload.",
     icon: (
       <path d="M4 6h16v12H4V6zM2 6h20M8 21h8" />
     ),
   },
   {
-    title: "Delete on demand",
-    copy: "Leave anytime with a full export. Ask us and we permanently delete your workspace data.",
+    title: "Data requests",
+    copy: "Contact support to request account closure, correction or deletion of your data.",
     icon: (
       <path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6" />
     ),
@@ -514,13 +514,13 @@ function SecurityTrust() {
       <Reveal delay={160}>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-moss">
           <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-vivid" /> 256-bit encryption
+            <span className="size-1.5 rounded-full bg-vivid" /> HTTPS connections
           </span>
           <span className="flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-vivid" /> Daily backups
           </span>
           <span className="flex items-center gap-2">
-            <span className="size-1.5 rounded-full bg-vivid" /> 99.9% uptime target
+            <span className="size-1.5 rounded-full bg-vivid" /> Role-based access
           </span>
           <span className="flex items-center gap-2">
             <span className="size-1.5 rounded-full bg-vivid" /> No model training on your data
@@ -546,7 +546,7 @@ const FAQS = [
   },
   {
     q: "Is our data secure?",
-    a: "Yes. Data is encrypted in transit and at rest, stored in India-compliant infrastructure, and never used to train models for other customers.",
+    a: "We use HTTPS, role-based workspace access and encrypted database backups. Our primary database is in Tokyo, Japan. See our Privacy Policy for details.",
   },
   {
     q: "Can we import from spreadsheets or our old CRM?",
