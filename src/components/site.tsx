@@ -125,6 +125,7 @@ export function SiteFooter() {
                   {l.label}
                 </Link>
               ))}
+              <a href="https://app.salesflowhub.cloud/terms" className="transition-colors hover:text-forest">Terms of Service</a>
             </nav>
           </div>
 
