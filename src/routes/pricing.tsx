@@ -91,7 +91,7 @@ const FAQS = [
   },
   {
     q: "What happens to my data if I cancel?",
-    a: "You can export your deals and pipeline history anytime. After cancellation we retain data briefly for recovery before deletion.",
+    a: "Manual payments do not renew automatically. You can use the workspace until the paid period ends unless you ask for earlier closure. Contact support about available exports or deletion.",
   },
   {
     q: "Is GST included?",
