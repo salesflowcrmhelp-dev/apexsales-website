@@ -1,27 +1,44 @@
+import { useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import logoMark from "@/assets/logo-mark.png";
 import { ChatWidget } from "@/components/chat-widget";
 
 const SUPPORT_EMAIL_LINK = "mailto:salesflowcrmhelp@gmail.com?subject=SalesFlow%20Hub%20Inquiry";
 
+const navigation = [
+  { to: "/", label: "Home" },
+  { to: "/product", label: "Product" },
+  { to: "/customers", label: "Use cases" },
+  { to: "/pricing", label: "Pricing" },
+  { to: "/blog", label: "Blog" },
+] as const;
+
 export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const close = () => setOpen(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-black/5 bg-white/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
-        <Link to="/" className="flex items-center gap-2">
+    <header
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          close();
+          toggle.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) close();
+      }}
+      className="sticky top-0 z-40 border-b border-black/5 bg-white/85 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-3 py-3 sm:px-6">
+        <Link to="/" onClick={close} className="flex items-center gap-2">
           <span className="flex items-center gap-2">
-            <img src={logoMark} alt="SalesFlow Hub logo" width={32} height={32} className="size-8" />
-            <span className="font-display text-xl text-forest">SalesFlow Hub</span>
+            <img src={logoMark} alt="" width={32} height={32} className="size-6 sm:size-8" />
+            <span className="font-display text-base text-forest sm:text-xl">SalesFlow Hub</span>
           </span>
         </Link>
-        <nav className="hidden items-center gap-1 text-sm font-medium text-moss md:flex">
-          {[
-            { to: "/", label: "Home" },
-            { to: "/product", label: "Product" },
-            { to: "/customers", label: "Customers" },
-            { to: "/pricing", label: "Pricing" },
-            { to: "/blog", label: "Blog" },
-          ].map((l) => (
+        <nav className="hidden items-center gap-1 text-sm font-medium text-moss lg:flex">
+          {navigation.map((l) => (
             <Link
               key={l.to}
               to={l.to}
@@ -35,22 +52,39 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 sm:gap-3">
           <Link
             to="/"
             hash="demo"
-            className="hidden sm:inline-flex items-center rounded-full bg-forest/5 px-4 py-2 text-sm font-semibold text-forest ring-1 ring-forest/15 transition-colors hover:bg-forest/10"
+            className="hidden lg:inline-flex items-center rounded-full bg-forest/5 px-4 py-2 text-sm font-semibold text-forest ring-1 ring-forest/15 transition-colors hover:bg-forest/10"
           >
             Book demo
           </Link>
           <a
-            href="https://app.salesflowhub.cloud"
+            href="https://app.salesflowhub.cloud/login"
             className="btn-shine inline-flex items-center rounded-full bg-forest px-4 py-2 text-sm font-semibold text-paper shadow-sm transition-colors hover:bg-forest/90"
           >
-            Launch CRM &rarr;
+            Login
           </a>
+          <button type="button" ref={toggle} aria-expanded={open} aria-controls="site-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(!open)}
+            className="grid size-11 place-items-center rounded-full text-forest hover:bg-mist lg:hidden">
+            {open ? <X aria-hidden size={22} /> : <Menu aria-hidden size={22} />}
+          </button>
         </div>
       </div>
+      <nav id="site-menu" aria-label="Mobile navigation" hidden={!open}
+        className="absolute inset-x-0 top-full max-h-[75dvh] overflow-auto border-t border-black/5 bg-white p-4 text-sm font-semibold text-forest shadow-xl lg:hidden">
+        {navigation.map(({ to, label }) => (
+          <Link key={to} to={to} onClick={close} activeOptions={{ exact: true }}
+            activeProps={{ className: "bg-mist" }} className="block rounded-xl px-4 py-3 hover:bg-mist">
+            {label}
+          </Link>
+        ))}
+        <Link to="/" hash="demo" onClick={close} className="block rounded-xl px-4 py-3 hover:bg-mist">Book a Demo</Link>
+        <a href="https://app.salesflowhub.cloud/signup" className="mt-2 block rounded-full bg-vivid px-4 py-3 text-center">Start 7-Day Free Trial</a>
+      </nav>
     </header>
   );
 }
@@ -61,7 +95,7 @@ export function SiteFooter() {
     { label: "AI Actions", to: "/assistant" },
     { label: "Pricing", to: "/pricing" },
     { label: "Why SalesFlow Hub", to: "/compare" },
-    { label: "Customers", to: "/customers" },
+    { label: "Use cases", to: "/customers" },
   ];
   const companyLinks = [
     { label: "Blog", to: "/blog" },
