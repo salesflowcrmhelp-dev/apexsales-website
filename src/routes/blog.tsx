@@ -29,31 +29,43 @@ export const Route = createFileRoute("/blog")({
 const POSTS = [
   {
     tag: "Forecasting",
-    date: "12 Sep 2026",
-    title: "Why your forecast misses every quarter (and how to fix it)",
-    excerpt:
-      "Most forecast misses are not pipeline problems — they are inspection problems. Here is the 20-minute weekly ritual that keeps commit numbers honest.",
+    title: "A 20-minute Friday forecast review",
+    excerpt: "A ₹2 lakh proposal can look ready to close even when the buyer has yet to approve a budget. Use Friday’s review to separate progress from optimism.",
+    body: [
+      "First five minutes. Open the deals expected to close this month. Ask each owner for the last commitment the buyer made. “We sent a quote” is an action by your team. “The buyer booked a procurement review for Tuesday” gives you a date to check.",
+      "Next ten minutes. Review the largest uncertain deals first. For each one, write down who approves the purchase, which decision is still open and when the buyer expects to make it. Move deals without a credible decision date out of the committed total.",
+      "Last five minutes. Assign a follow-up to every deal that changed. Save the revised total and compare it with next Friday’s figure. When a deal slips twice, review what evidence justified the original date.",
+    ],
   },
   {
     tag: "Pipeline",
-    date: "28 Aug 2026",
-    title: "The 6-stage pipeline: enough structure to act, enough freedom to sell",
-    excerpt:
-      "Too many stages and reps game them; too few and you lose signal. A field-tested stage design for B2B sales teams in India.",
+    title: "Six stages a sales rep can explain",
+    excerpt: "Use an observable event to decide when a lead moves. Two reps looking at the same notes should choose the same stage.",
+    body: [
+      "Start with New and Contacted. An enquiry begins in New. Move it to Contacted after a two-way exchange. If a call goes unanswered, log the attempt and schedule another call.",
+      "Use Qualified when you know the buyer’s need, timing and decision process. Move to Proposal when the buyer has received a specific offer. Record the quote amount and the date you agreed to review it.",
+      "Use Negotiation for an open question about price, scope or delivery. Close the deal with a won or lost outcome and a reason. Test these definitions against five recent leads in your next team meeting and clarify the first stage that causes disagreement.",
+    ],
   },
   {
     tag: "AI",
-    date: "9 Aug 2026",
-    title: "What 'AI insights' should actually tell a sales manager",
-    excerpt:
-      "Not dashboards — decisions. The three signals worth surfacing every morning, and the three that just add noise.",
+    title: "Three checks before acting on an AI suggestion",
+    excerpt: "An assistant can suggest a follow-up. The rep still needs to check the buyer’s request, the timing and the facts.",
+    body: [
+      "Check the latest note. If the buyer asked for an updated quote, sending a generic reminder misses the point. Use the suggestion to draft a reply that answers the actual question.",
+      "Check the date. A quiet deal can be on schedule if the buyer is waiting for a board meeting. Set the follow-up for the agreed day and avoid sending an unnecessary message today.",
+      "Check the numbers. Compare any proposed price, discount and delivery date with your approved quotation. Keep confidential details out of public tools and have the deal owner review the message before it goes out.",
+    ],
   },
   {
     tag: "Activity",
-    date: "22 Jul 2026",
-    title: "Auto-capture killed our CRM discipline problem",
-    excerpt:
-      "How Fieldstone Logistics removed manual logging for 40 reps and clawed back a day a week of selling time.",
+    title: "Write a call note another rep can use",
+    excerpt: "A useful handover answers three questions. What did the buyer decide? What is still open? Who follows up and when?",
+    body: [
+      "A note like “Interested, call later” forces the next rep to repeat the conversation. Record the specific need and the constraint in the buyer’s own terms.",
+      "For example, “Buyer wants five seats. Finance needs an annual quote before Friday. Neha will send it Thursday morning and call Friday at 3 pm.” This gives the next rep a clear starting point.",
+      "Save the note on the lead, then create the dated follow-up. Before ending the day, check that every call with a promised action has an owner and a due date.",
+    ],
   },
 ];
 
@@ -83,10 +95,20 @@ function BlogPage() {
                 <span className="rounded-full bg-mist px-3 py-0.5 text-xs font-semibold text-forest">
                   {post.tag}
                 </span>
-                <span className="text-xs text-moss">{post.date}</span>
+                <span className="text-xs text-moss">1 min read</span>
               </div>
               <h2 className="mt-4 font-display text-xl text-pretty">{post.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-moss">{post.excerpt}</p>
+              <details className="group mt-4">
+                <summary className="cursor-pointer py-2 text-sm font-semibold text-forest">
+                  <span className="group-open:hidden">Read article</span>
+                  <span className="hidden group-open:inline">Close article</span>
+                  <span className="sr-only"> — {post.title}</span>
+                </summary>
+                {post.body.map((paragraph) => (
+                  <p key={paragraph} className="mt-4 text-sm leading-7 text-forest">{paragraph}</p>
+                ))}
+              </details>
             </article>
           </Reveal>
         ))}
@@ -94,7 +116,7 @@ function BlogPage() {
 
       <Reveal>
         <section className="py-12 text-center">
-          <p className="text-sm text-moss">Want these in your inbox once a month?</p>
+          <p className="text-sm text-moss">Want to see these workflows in SalesFlow Hub?</p>
           <Link
             to="/"
             hash="demo"
