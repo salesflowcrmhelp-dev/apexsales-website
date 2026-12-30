@@ -32,7 +32,7 @@ const PRODUCT_FAQS = [
   },
   {
     q: "How do the AI insights work?",
-    a: "The assistant reads your pipeline and suggests next actions — which deal to follow up, what to prioritise today, and where revenue is slipping. It works on your data, not generic advice.",
+    a: "On the AI Actions page, enter sample deal notes and pipeline updates for suggested next steps. Review each suggestion before you contact a buyer.",
   },
   {
     q: "Does it support sales targets and leaderboards?",
@@ -40,7 +40,7 @@ const PRODUCT_FAQS = [
   },
   {
     q: "What happens to my data if I leave?",
-    a: "It's yours. Export your full pipeline, notes and activity history anytime, in a standard format. Nothing is locked in.",
+    a: "Export options depend on your plan and permissions. Contact support if you need help accessing your data.",
   },
   {
     q: "Do I need a credit card to try it?",
@@ -77,34 +77,34 @@ const MODULES = [
   {
     letter: "P",
     title: "Pipeline",
-    copy: "Every deal, stage, and owner in one living board. Drag deals between stages, set custom fields per team, and see stalled deals surface automatically before they go cold.",
-    points: ["Unlimited custom pipelines", "Stale-deal alerts", "Bulk edit & merge"],
+    copy: "Review lead owners, stages and follow-ups in a grid or move deals across the pipeline board.",
+    points: ["Grid and board views", "Lead filters", "Bulk updates"],
   },
   {
     letter: "A",
     title: "AI insights",
-    copy: "Signals that flag at-risk and high-potential deals early. SalesFlow Hub reads deal notes, email tone, and activity gaps to tell you which deals need attention this week — and why.",
-    points: ["Deal health scores", "Risk explanations in plain language", "Next-best-action suggestions"],
+    copy: "Use the AI Actions page to turn deal notes into suggested next steps.",
+    points: ["Deal notes", "Pipeline updates", "Suggested next steps"],
   },
   {
     letter: "F",
     title: "Forecasting",
-    copy: "Probabilistic numbers your finance team will actually trust. Commit, best-case, and pipeline views per rep, team, or region — with a full audit trail of every change.",
-    points: ["Commit / best-case / pipeline views", "Forecast history & audit trail", "Quarter-end gap analysis"],
+    copy: "Review pipeline value, won deals and progress against your sales targets.",
+    points: ["Pipeline value", "Won revenue", "Target progress"],
   },
   {
     letter: "T",
     title: "Activity tracking",
-    copy: "Emails, calls, and notes captured automatically. Reps stop logging; managers stop chasing. Every touchpoint lands on the deal timeline without manual entry.",
-    points: ["Auto email & call capture", "Deal timelines", "Team activity reports"],
+    copy: "Log calls, add notes and keep the next follow-up alongside each lead.",
+    points: ["Call notes", "Deal timelines", "Team activity reports"],
   },
 ];
 
 const AUTOMATION_CARDS = [
   {
     title: "Follow-up reminders",
-    copy: "Set a next step on any deal and SalesFlow Hub reminds the rep on time — in-app and on WhatsApp. No more \u201carre yaar, bhool gaya\u201d.",
-    points: ["One-tap next steps", "WhatsApp & email nudges", "Escalate when overdue"],
+    copy: "Schedule your next call or meeting and review upcoming follow-ups in the CRM.",
+    points: ["Follow-up dates", "Calendar view", "Overdue tasks"],
   },
   {
     title: "Stage triggers",
@@ -151,7 +151,7 @@ function Automation() {
         <Reveal className="h-full">
           <div className="card-solid-lg h-full p-6 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-display text-lg">Today's automation</p>
+              <p className="font-display text-lg">Example activity</p>
               <span className="rounded-full bg-vivid/20 px-3 py-1 text-xs font-semibold text-forest">
                 4 actions taken for you
               </span>
@@ -809,18 +809,18 @@ function Targets() {
 const STEPS = [
   {
     n: "01",
-    title: "Connect your data",
-    copy: "Sync email, calendar, and your existing CRM in minutes. SalesFlow Hub backfills 90 days of history so insights start on day one.",
+    title: "Bring in your leads",
+    copy: "Start with one lead or import a CSV. Check phone numbers and map your columns before you finish.",
   },
   {
     n: "02",
-    title: "AI learns your motion",
-    copy: "Within a week, the model learns your sales cycle — typical stage durations, win signals, and the patterns behind your closed-won deals.",
+    title: "Give each lead an owner",
+    copy: "Assign a rep, choose a pipeline stage and schedule the next call while the conversation is fresh.",
   },
   {
     n: "03",
     title: "Act on priorities",
-    copy: "Every morning, reps and managers get a ranked list of what to do next — which deals to push, which to rescue, and which to let go.",
+    copy: "Open your follow-ups, check what is overdue and update the deal after each conversation.",
   },
 ];
 
@@ -835,9 +835,7 @@ function ProductPage() {
           One workspace for your entire revenue engine.
         </h1>
         <p className="mt-5 max-w-[52ch] text-base text-moss sm:text-lg">
-          SalesFlow Hub replaces the spreadsheet-and-guesswork stack with a single calm workspace:
-          pipeline, AI insights, forecasting, automation, targets and activity tracking that stay
-          in sync on their own.
+          Keep leads, follow-ups and sales targets in one place. Explore the tools below and check pricing for features included in each plan.
         </p>
       </section>
 

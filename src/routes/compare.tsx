@@ -36,37 +36,37 @@ const ROWS: {
     feature: "Setup time",
     sheets: "Ready, but breaks as you grow",
     legacy: "Weeks of configuration, consultants needed",
-    apex: "Live in under a day — pre-built for sales teams",
+    apex: "Create a workspace and import a lead CSV",
   },
   {
     feature: "Keeping data updated",
     sheets: "Everyone forgets, data goes stale in days",
     legacy: "Reps resist — too many fields to fill",
-    apex: "Pipeline updates in seconds, AI writes the notes",
+    apex: "Add notes and update stages on the lead",
   },
   {
     feature: "Pipeline visibility for managers",
     sheets: "You filter, chase and pray before reviews",
     legacy: "Dashboards exist but need an admin to build",
-    apex: "Live pipeline and forecast on day one",
+    apex: "Pipeline views and target tracking",
   },
   {
     feature: "Forecast accuracy",
     sheets: "Best guess in a column called 'confidence'",
     legacy: "Weighted pipeline, but nobody trusts the weights",
-    apex: "AI forecast that learns from your actual win rates",
+    apex: "Review pipeline value and closed revenue",
   },
   {
     feature: "Next-best actions",
     sheets: "Your gut feeling at 9 PM",
     legacy: "Reports tell you what happened, not what to do",
-    apex: "Ranked AI actions for every deal, every week",
+    apex: "Suggested next steps from notes you provide",
   },
   {
     feature: "Mobile updates from the field",
     sheets: "Editing a shared sheet on a phone — risky",
     legacy: "App exists, but nobody enjoys using it",
-    apex: "Two taps to log a call, note or stage change",
+    apex: "Update notes and stages from a browser",
   },
   {
     feature: "Price for a 10-person team",
@@ -79,7 +79,7 @@ const ROWS: {
 const SWITCH_REASONS = [
   {
     title: "Reps actually use it",
-    copy: "Most CRMs fail because reps stop updating them. SalesFlow Hub asks for 30 seconds of input and does the heavy lifting — summaries, notes, next steps — with AI.",
+    copy: "Give reps one place to record the last conversation, schedule a follow-up and see which leads need attention.",
   },
   {
     title: "Managers see everything",

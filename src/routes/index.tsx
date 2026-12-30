@@ -10,18 +10,18 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       {
-        title: "SalesFlow Hub — Revenue Intelligence CRM",
+        title: "SalesFlow Hub | Sales CRM for Indian Teams",
       },
       {
         name: "description",
         content:
-          "SalesFlow Hub turns scattered pipeline data into confident forecasts your whole team can act on. Pipeline, AI insights, forecasting and activity tracking in one calm green workspace.",
+          "Track leads, assign follow-ups and review sales targets with SalesFlow Hub. Start a free 7-day trial. Plans from ₹499 a month for up to 5 users.",
       },
-      { property: "og:title", content: "SalesFlow Hub — Revenue Intelligence CRM" },
+      { property: "og:title", content: "SalesFlow Hub | Sales CRM for Indian Teams" },
       {
         property: "og:description",
         content:
-          "Close more deals with a clearer line of sight. SalesFlow Hub is the revenue intelligence CRM for modern sales teams.",
+          "Know who to call next. SalesFlow Hub is the revenue intelligence CRM for modern sales teams.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "/" },
@@ -41,28 +41,29 @@ function Hero() {
           Revenue intelligence CRM
         </span>
         <h1 className="mt-6 font-display text-4xl leading-[1.08] text-pretty sm:text-5xl lg:text-6xl">
-          Close more deals with a clearer line of sight.
+          Know who to call next.
         </h1>
         <p className="mx-auto mt-6 max-w-[52ch] text-base leading-relaxed text-moss sm:text-lg">
-          SalesFlow Hub turns scattered pipeline data into confident forecasts your whole team can act on. Built for Indian sales teams — pricing in rupees, support in your timezone.
+          Track leads, assign follow-ups and see how close your team is to its sales target. Built for Indian sales teams.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
-            href="https://app.salesflowhub.cloud"
+            href="https://app.salesflowhub.cloud/signup"
             className="btn-shine inline-flex items-center gap-2 rounded-full bg-vivid px-7 py-3.5 text-sm font-semibold text-forest shadow-lg shadow-vivid/30 transition-transform hover:scale-[1.03]"
           >
-            Launch CRM Workspace &rarr;
+            Start 7-Day Free Trial &rarr;
           </a>
           <Link
             to="/"
             hash="demo"
             className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-forest shadow-sm ring-1 ring-black/10 transition-colors hover:bg-mist/60"
           >
-            Book a demo
+            Book a Demo
           </Link>
+          <a href="https://app.salesflowhub.cloud/login" className="inline-flex min-h-11 items-center px-4 text-sm font-semibold text-forest underline underline-offset-4">Login</a>
         </div>
         <p className="mt-5 text-xs font-medium text-moss">
-          No card required · Set up in minutes · Cancel anytime
+          No card required · <Link to="/pricing" className="underline underline-offset-4">Plans from ₹499/month</Link>
         </p>
       </div>
     </section>
@@ -79,17 +80,17 @@ const FEATURES = [
   {
     letter: "A",
     title: "AI insights",
-    copy: "Signals that flag at-risk and high-potential deals early.",
+    copy: "Use the AI Actions page to turn deal notes into suggested next steps.",
   },
   {
     letter: "F",
     title: "Forecasting",
-    copy: "Probabilistic numbers your finance team will actually trust.",
+    copy: "Review pipeline value, won deals and progress against your sales targets.",
   },
   {
     letter: "T",
     title: "Activity tracking",
-    copy: "Emails, calls, and notes captured automatically.",
+    copy: "Log calls, add notes and keep the next follow-up alongside each lead.",
   },
 ];
 
@@ -274,7 +275,7 @@ function DashboardPreview() {
   return (
     <section className="pb-16 pt-4">
       <Reveal className="mx-auto mb-7 max-w-2xl text-center">
-        <span className="eyebrow">Real product</span>
+        <span className="eyebrow">Sample dashboard</span>
         <h2 className="mt-3 font-display text-2xl text-pretty sm:text-3xl">Your numbers, at a glance</h2>
         <p className="mt-2 text-xs text-moss sm:text-sm">
           A closer look at SalesFlow Hub — pipeline value, win rate, targets and your incentive.
@@ -352,18 +353,18 @@ function DashboardCards() {
 const STEPS = [
   {
     n: "01",
-    title: "Connect your data",
-    copy: "Sync email, calendar, and your existing CRM in minutes. 90 days of history backfilled automatically.",
+    title: "Bring in your leads",
+    copy: "Start with one lead or import a CSV. Check phone numbers and map your columns before you finish.",
   },
   {
     n: "02",
-    title: "AI learns your motion",
-    copy: "The model learns your sales cycle — stage durations, win signals, and the patterns behind closed-won deals.",
+    title: "Give each lead an owner",
+    copy: "Assign a rep, choose a pipeline stage and schedule the next call while the conversation is fresh.",
   },
   {
     n: "03",
     title: "Act on priorities",
-    copy: "Every morning, get a ranked list of what to do next — which deals to push, rescue, or let go.",
+    copy: "Open your follow-ups, check what is overdue and update the deal after each conversation.",
   },
 ];
 
@@ -372,7 +373,7 @@ function HowItWorks() {
     <section className="py-16">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <span className="eyebrow">How it works</span>
-        <h2 className="mt-4 font-display text-3xl text-pretty sm:text-4xl">Live in a week, not a quarter</h2>
+        <h2 className="mt-4 font-display text-3xl text-pretty sm:text-4xl">From first lead to follow-up</h2>
       </div>
       <div className="grid gap-5 sm:grid-cols-3">
         {STEPS.map((s, i) => (
@@ -396,10 +397,10 @@ const STATS: {
   decimals?: number;
   label: string;
 }[] = [
-  { value: 94, suffix: "%", label: "of reps hit forecast" },
-  { value: 2.3, suffix: "x", decimals: 1, label: "faster deal review" },
-  { value: 150, prefix: "₹", suffix: " Cr", label: "revenue under management" },
-  { value: 4.9, decimals: 1, label: "average customer rating" },
+  { value: 7, label: "days to try Starter" },
+  { value: 5, label: "seats on Starter" },
+  { value: 1000, label: "leads on Starter" },
+  { value: 499, prefix: "₹", label: "per month after trial, GST extra" },
 ];
 
 function Stats() {
@@ -534,15 +535,15 @@ function SecurityTrust() {
 const FAQS = [
   {
     q: "How long does setup take?",
-    a: "Most teams connect email, calendar, and existing CRM data in under an hour. The AI needs about a week of history to start surfacing useful signals.",
+    a: "Start with one lead and a follow-up. Importing a larger list takes longer depending on how much cleanup your spreadsheet needs.",
   },
   {
     q: "Do we have to change how reps work?",
-    a: "No. SalesFlow Hub captures activity automatically and fits around your existing deal stages. Reps keep selling — the system fills in the records.",
+    a: "Reps can keep their usual call routine. After each call, record the outcome, update the stage and set the next follow-up.",
   },
   {
-    q: "How accurate are the AI forecasts?",
-    a: "Teams on Pro typically forecast within 4–6% of actuals after their first full quarter, once the model has learned their cycle.",
+    q: "What does the trial include?",
+    a: "Try Starter for 7 days with up to 5 seats and 1,000 leads. No payment card is required.",
   },
   {
     q: "Is our data secure?",
@@ -550,7 +551,7 @@ const FAQS = [
   },
   {
     q: "Can we import from spreadsheets or our old CRM?",
-    a: "Yes — CSV import is built in, and one-click import covers Zoho and Salesforce fields. Historical deals come in with owners and stages intact.",
+    a: "Export your leads as a CSV, review the columns and use lead import in SalesFlow Hub. Try a small batch first.",
   },
 ];
 

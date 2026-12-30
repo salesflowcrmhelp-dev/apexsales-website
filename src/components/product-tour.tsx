@@ -8,8 +8,8 @@ const STEPS = [
   },
   {
     label: "AI next-best-action",
-    title: "AI tells you what to do next",
-    copy: "For every deal, SalesFlow Hub reads stage, idle days and last activity — then suggests the smartest next move: follow-up call, proposal, or nurture. Right where reps work.",
+    title: "Review a suggested next step",
+    copy: "For example, a buyer who asked for a revised proposal may need a follow-up call. Check the notes before acting.",
   },
   {
     label: "Forecasting",
@@ -18,8 +18,8 @@ const STEPS = [
   },
   {
     label: "Field updates",
-    title: "Updates from the field, in seconds",
-    copy: "Reps update stages and notes from their phone in under 30 seconds. Managers see it instantly — no more chasing updates on WhatsApp.",
+    title: "Updates from the field",
+    copy: "After a visit, record what changed and when to call again so your team can pick up the conversation.",
   },
 ];
 
@@ -142,7 +142,7 @@ function AiVisual() {
         </div>
       </div>
       <p className="mt-4 text-xs leading-relaxed text-moss">
-        Not magic — the thinking an experienced manager does on every deal, now automatic.
+        Example recommendation based on sample deal notes.
       </p>
     </div>
   );
@@ -256,7 +256,7 @@ export function ProductTour() {
   return (
     <section id="tour" className="py-16">
       <div className="mx-auto mb-10 max-w-2xl text-center">
-        <span className="eyebrow">Product tour</span>
+        <span className="eyebrow">Product tour · Example data</span>
         <h2 className="mt-4 font-display text-3xl text-pretty sm:text-4xl">
           Watch SalesFlow Hub work — as you scroll
         </h2>
