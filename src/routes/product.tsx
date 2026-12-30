@@ -83,20 +83,20 @@ const MODULES = [
   {
     letter: "A",
     title: "AI insights",
-    copy: "Signals that flag at-risk and high-potential deals early. SalesFlow Hub reads deal notes, email tone, and activity gaps to tell you which deals need attention this week — and why.",
-    points: ["Deal health scores", "Risk explanations in plain language", "Next-best-action suggestions"],
+    copy: "Use the AI Actions page to turn deal notes into suggested next steps.",
+    points: ["Deal notes", "Pipeline updates", "Suggested next steps"],
   },
   {
     letter: "F",
     title: "Forecasting",
-    copy: "Probabilistic numbers your finance team will actually trust. Commit, best-case, and pipeline views per rep, team, or region — with a full audit trail of every change.",
-    points: ["Commit / best-case / pipeline views", "Forecast history & audit trail", "Quarter-end gap analysis"],
+    copy: "Review pipeline value, won deals and progress against your sales targets.",
+    points: ["Pipeline value", "Won revenue", "Target progress"],
   },
   {
     letter: "T",
     title: "Activity tracking",
-    copy: "Emails, calls, and notes captured automatically. Reps stop logging; managers stop chasing. Every touchpoint lands on the deal timeline without manual entry.",
-    points: ["Auto email & call capture", "Deal timelines", "Team activity reports"],
+    copy: "Log calls, add notes and keep the next follow-up alongside each lead.",
+    points: ["Call notes", "Deal timelines", "Team activity reports"],
   },
 ];
 
@@ -809,18 +809,18 @@ function Targets() {
 const STEPS = [
   {
     n: "01",
-    title: "Connect your data",
-    copy: "Sync email, calendar, and your existing CRM in minutes. SalesFlow Hub backfills 90 days of history so insights start on day one.",
+    title: "Bring in your leads",
+    copy: "Start with one lead or import a CSV. Check phone numbers and map your columns before you finish.",
   },
   {
     n: "02",
-    title: "AI learns your motion",
-    copy: "Within a week, the model learns your sales cycle — typical stage durations, win signals, and the patterns behind your closed-won deals.",
+    title: "Give each lead an owner",
+    copy: "Assign a rep, choose a pipeline stage and schedule the next call while the conversation is fresh.",
   },
   {
     n: "03",
     title: "Act on priorities",
-    copy: "Every morning, reps and managers get a ranked list of what to do next — which deals to push, which to rescue, and which to let go.",
+    copy: "Open your follow-ups, check what is overdue and update the deal after each conversation.",
   },
 ];
 
