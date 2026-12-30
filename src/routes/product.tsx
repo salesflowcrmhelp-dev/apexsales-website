@@ -32,7 +32,7 @@ const PRODUCT_FAQS = [
   },
   {
     q: "How do the AI insights work?",
-    a: "The assistant reads your pipeline and suggests next actions — which deal to follow up, what to prioritise today, and where revenue is slipping. It works on your data, not generic advice.",
+    a: "On the AI Actions page, enter sample deal notes and pipeline updates for suggested next steps. Review each suggestion before you contact a buyer.",
   },
   {
     q: "Does it support sales targets and leaderboards?",
@@ -40,7 +40,7 @@ const PRODUCT_FAQS = [
   },
   {
     q: "What happens to my data if I leave?",
-    a: "It's yours. Export your full pipeline, notes and activity history anytime, in a standard format. Nothing is locked in.",
+    a: "Export options depend on your plan and permissions. Contact support if you need help accessing your data.",
   },
   {
     q: "Do I need a credit card to try it?",
@@ -77,8 +77,8 @@ const MODULES = [
   {
     letter: "P",
     title: "Pipeline",
-    copy: "Every deal, stage, and owner in one living board. Drag deals between stages, set custom fields per team, and see stalled deals surface automatically before they go cold.",
-    points: ["Unlimited custom pipelines", "Stale-deal alerts", "Bulk edit & merge"],
+    copy: "Review lead owners, stages and follow-ups in a grid or move deals across the pipeline board.",
+    points: ["Grid and board views", "Lead filters", "Bulk updates"],
   },
   {
     letter: "A",
@@ -103,8 +103,8 @@ const MODULES = [
 const AUTOMATION_CARDS = [
   {
     title: "Follow-up reminders",
-    copy: "Set a next step on any deal and SalesFlow Hub reminds the rep on time — in-app and on WhatsApp. No more \u201carre yaar, bhool gaya\u201d.",
-    points: ["One-tap next steps", "WhatsApp & email nudges", "Escalate when overdue"],
+    copy: "Schedule your next call or meeting and review upcoming follow-ups in the CRM.",
+    points: ["Follow-up dates", "Calendar view", "Overdue tasks"],
   },
   {
     title: "Stage triggers",
@@ -151,7 +151,7 @@ function Automation() {
         <Reveal className="h-full">
           <div className="card-solid-lg h-full p-6 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-display text-lg">Today's automation</p>
+              <p className="font-display text-lg">Example activity</p>
               <span className="rounded-full bg-vivid/20 px-3 py-1 text-xs font-semibold text-forest">
                 4 actions taken for you
               </span>
@@ -835,9 +835,7 @@ function ProductPage() {
           One workspace for your entire revenue engine.
         </h1>
         <p className="mt-5 max-w-[52ch] text-base text-moss sm:text-lg">
-          SalesFlow Hub replaces the spreadsheet-and-guesswork stack with a single calm workspace:
-          pipeline, AI insights, forecasting, automation, targets and activity tracking that stay
-          in sync on their own.
+          Keep leads, follow-ups and sales targets in one place. Explore the tools below and check pricing for features included in each plan.
         </p>
       </section>
 
