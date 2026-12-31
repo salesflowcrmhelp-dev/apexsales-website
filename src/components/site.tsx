@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import logoMark from "@/assets/logo-mark.png";
+
 import { ChatWidget } from "@/components/chat-widget";
 
+const logoMark = "/salesflow-hub.svg";
 const SUPPORT_EMAIL_LINK = "mailto:salesflowcrmhelp@gmail.com?subject=SalesFlow%20Hub%20Inquiry";
 
 const navigation = [
@@ -32,10 +33,7 @@ export function SiteHeader() {
       className="sticky top-0 z-40 border-b border-black/5 bg-white/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-3 py-3 sm:px-6">
         <Link to="/" onClick={close} className="flex items-center gap-2">
-          <span className="flex items-center gap-2">
-            <img src={logoMark} alt="" width={32} height={32} className="size-6 sm:size-8" />
-            <span className="font-display text-base text-forest sm:text-xl">SalesFlow Hub</span>
-          </span>
+          <img src={logoMark} alt="SalesFlow Hub" width={178} height={36} className="h-auto w-[min(45vw,178px)]" />
         </Link>
         <nav className="hidden items-center gap-1 text-sm font-medium text-moss lg:flex">
           {navigation.map((l) => (
@@ -109,10 +107,7 @@ export function SiteFooter() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2">
-              <span className="flex items-center gap-2">
-                <img src={logoMark} alt="SalesFlow Hub logo" width={32} height={32} loading="lazy" className="size-8" />
-                <p className="font-display text-lg">SalesFlow Hub</p>
-              </span>
+              <img src={logoMark} alt="SalesFlow Hub" width={178} height={36} loading="lazy" />
             </div>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-moss">
               Revenue intelligence CRM for Indian sales teams — pipeline, AI
