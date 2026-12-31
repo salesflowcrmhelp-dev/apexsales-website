@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * ApexSales design system — Frosted Bento direction.
- * Light, airy paper surfaces with a vivid green accent.
+ * SalesFlow Hub design system — Frosted Bento direction.
+ * Light, airy paper surfaces with royal blue actions and sky blue highlights.
  * Plus Jakarta Sans (display) + Poppins (body).
  */
 
@@ -39,7 +39,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  /* ApexSales brand tokens */
+  /* SalesFlow Hub brand tokens */
   --color-paper: var(--paper);
   --color-mist: var(--mist);
   --color-moss: var(--moss);
@@ -59,31 +59,32 @@
 :root {
   --radius: 1rem;
 
-  --background: oklch(0.972 0.013 147);
-  --foreground: oklch(0.257 0.043 155);
+  --background: var(--paper);
+  --foreground: var(--forest);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.257 0.043 155);
+  --card-foreground: var(--forest);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.257 0.043 155);
-  --primary: oklch(0.257 0.043 155);
-  --primary-foreground: oklch(0.972 0.013 147);
-  --secondary: oklch(0.944 0.026 149);
-  --secondary-foreground: oklch(0.257 0.043 155);
-  --muted: oklch(0.944 0.026 149);
-  --muted-foreground: oklch(0.533 0.058 146);
-  --accent: oklch(0.772 0.203 150);
-  --accent-foreground: oklch(0.257 0.043 155);
+  --popover-foreground: var(--forest);
+  --primary: var(--forest);
+  --primary-foreground: var(--paper);
+  --secondary: var(--mist);
+  --secondary-foreground: var(--forest);
+  --muted: var(--mist);
+  --muted-foreground: var(--moss);
+  --accent: var(--vivid);
+  --accent-foreground: #fff;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.257 0.043 155 / 8%);
+  --border: rgb(6 20 36 / 8%);
   --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.772 0.203 150);
+  --ring: var(--vivid);
 
-  --paper: oklch(0.972 0.013 147);
-  --mist: oklch(0.944 0.026 149);
-  --moss: oklch(0.533 0.058 146);
-  --forest: oklch(0.257 0.043 155);
-  --vivid: oklch(0.772 0.203 150);
+  --paper: #f4f8ff;
+  --mist: #e4eeff;
+  --moss: #435979;
+  --forest: #061424;
+  --vivid: #175edb;
+  --brand-sky: #32baff;
   --amber: oklch(0.769 0.164 70);
   --sky: oklch(0.696 0.145 235);
   --violet: oklch(0.606 0.21 293);
@@ -112,6 +113,24 @@
     letter-spacing: -0.02em;
     font-size-adjust: from-font;
   }
+}
+
+/* White labels on solid blue, navy labels on translucent blue tints. */
+.bg-vivid {
+  color: var(--accent-foreground);
+}
+
+.bg-forest .text-vivid {
+  color: var(--brand-sky);
+}
+
+:is(a, button).bg-vivid:not(:disabled):hover {
+  background-color: #124fbd;
+}
+
+:is(a, button):focus-visible {
+  outline: 3px solid var(--brand-sky);
+  outline-offset: 3px;
 }
 
 @keyframes rise {
@@ -253,7 +272,7 @@
 
 @utility dot-grid {
   background-image: radial-gradient(
-    oklch(0.257 0.043 155 / 7%) 1px,
+    rgb(6 20 36 / 7%) 1px,
     transparent 1px
   );
   background-size: 24px 24px;
@@ -305,7 +324,7 @@
 
   &:hover {
     transform: translateY(-5px);
-    box-shadow: 0 18px 40px -18px oklch(0.257 0.043 155 / 28%);
+    box-shadow: 0 18px 40px -18px rgb(6 20 36 / 28%);
   }
 }
 
@@ -318,7 +337,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(105deg, transparent 42%, oklch(0.988 0.02 150 / 0.55) 50%, transparent 58%);
+    background: linear-gradient(105deg, transparent 42%, rgb(235 247 255 / 0.55) 50%, transparent 58%);
     transform: translateX(-130%);
     transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
     pointer-events: none;
@@ -376,18 +395,18 @@
   background-color: oklch(1 0 0);
   border-radius: min(1.2vw, 18px);
   box-shadow:
-    0 1px 2px oklch(0.257 0.043 155 / 6%),
-    0 12px 32px -16px oklch(0.257 0.043 155 / 14%);
-  border: 1px solid oklch(0.257 0.043 155 / 7%);
+    0 1px 2px rgb(6 20 36 / 6%),
+    0 12px 32px -16px rgb(6 20 36 / 14%);
+  border: 1px solid rgb(6 20 36 / 7%);
 }
 
 @utility card-solid-lg {
   background-color: oklch(1 0 0);
   border-radius: min(1.6vw, 24px);
   box-shadow:
-    0 2px 4px oklch(0.257 0.043 155 / 5%),
-    0 32px 64px -32px oklch(0.257 0.043 155 / 22%);
-  border: 1px solid oklch(0.257 0.043 155 / 7%);
+    0 2px 4px rgb(6 20 36 / 5%),
+    0 32px 64px -32px rgb(6 20 36 / 22%);
+  border: 1px solid rgb(6 20 36 / 7%);
 }
 
 @utility eyebrow {
@@ -395,13 +414,13 @@
   align-items: center;
   gap: 0.5rem;
   border-radius: 9999px;
-  background: oklch(0.772 0.203 150 / 14%);
+  background: rgb(25 102 239 / 14%);
   padding: 0.3rem 0.9rem;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: oklch(0.38 0.09 150);
+  color: #13449b;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -667,7 +686,7 @@
 
 @utility chat-scroll {
   scrollbar-width: thin;
-  scrollbar-color: oklch(0.772 0.203 150 / 60%) transparent;
+  scrollbar-color: rgb(25 102 239 / 60%) transparent;
   @media (prefers-reduced-motion: no-preference) {
     scroll-behavior: smooth;
   }
@@ -782,10 +801,10 @@
 @keyframes tour-soft {
   0%,
   100% {
-    box-shadow: 0 0 0 0 oklch(0.772 0.203 150 / 45%);
+    box-shadow: 0 0 0 0 rgb(25 102 239 / 45%);
   }
   50% {
-    box-shadow: 0 0 0 9px oklch(0.772 0.203 150 / 0%);
+    box-shadow: 0 0 0 9px rgb(25 102 239 / 0%);
   }
 }
 
@@ -916,10 +935,10 @@
 @keyframes plan-glow {
   0%,
   100% {
-    box-shadow: 0 24px 50px -22px rgba(43, 217, 110, 0.35);
+    box-shadow: 0 24px 50px -22px rgba(25, 102, 239, 0.35);
   }
   50% {
-    box-shadow: 0 30px 66px -20px rgba(43, 217, 110, 0.55);
+    box-shadow: 0 30px 66px -20px rgba(25, 102, 239, 0.55);
   }
 }
 
