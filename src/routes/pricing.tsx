@@ -177,7 +177,7 @@ function PricingPage() {
                   >
                     <span
                       className={`size-1.5 shrink-0 rounded-full bg-vivid ${
-                        plan.highlighted ? "shadow-[0_0_8px_rgba(43,217,110,0.9)]" : ""
+                        plan.highlighted ? "shadow-[0_0_8px_rgba(50,186,255,0.9)]" : ""
                       }`}
                     />
                     {item}
@@ -188,7 +188,7 @@ function PricingPage() {
                 href={plan.href}
                 className={`anim-pop mt-6 inline-flex w-full justify-center rounded-2xl px-4 py-3.5 text-sm font-bold transition-all duration-300 hover:-translate-y-0.5 ${
                   plan.highlighted
-                    ? "bg-vivid text-forest shadow-[0_10px_22px_-6px_rgba(43,217,110,0.5)] hover:shadow-[0_14px_28px_-6px_rgba(43,217,110,0.65)] hover:brightness-105"
+                    ? "bg-vivid text-forest shadow-[0_10px_22px_-6px_rgba(50,186,255,0.5)] hover:shadow-[0_14px_28px_-6px_rgba(50,186,255,0.65)] "
                     : "bg-white/85 text-forest ring-1 ring-black/8 hover:bg-white hover:ring-vivid/40"
                 }`}
                 style={delayStyle(0.55 + i * 0.06)}
