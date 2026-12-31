@@ -1,25 +1,9 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 
 export const Route = createFileRoute("/assistant")({
-  head: () => ({
-    meta: [
-      { title: "Next Best Actions — SalesFlow Hub" },
-      {
-        name: "description",
-        content: "Share deal notes and pipeline updates; SalesFlow Hub AI ranks your next best actions by priority.",
-      },
-      { property: "og:title", content: "Next Best Actions — SalesFlow Hub" },
-      {
-        property: "og:description",
-        content: "AI-prioritised next steps for sales managers, from your own deal notes.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/assistant" },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: "/assistant" }],
-  }),
+  head: () => pageHead("/assistant", "AI Sales Follow-Up Assistant | SalesFlow Hub", "Turn deal notes and pipeline updates into a prioritised list of sales follow-ups. Review suggested next steps before acting."),
   component: Assistant,
 });
 

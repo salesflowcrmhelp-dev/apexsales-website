@@ -1,28 +1,10 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 import { Reveal } from "@/components/reveal";
 
 export const Route = createFileRoute("/customers")({
-  head: () => ({
-    meta: [
-      { title: "CRM Use Cases — SalesFlow Hub" },
-      {
-        name: "description",
-        content:
-          "Explore example sales workflows for software, logistics and real estate teams using leads, quotations and follow-ups.",
-      },
-      { property: "og:title", content: "CRM Use Cases — SalesFlow Hub" },
-      {
-        property: "og:description",
-        content:
-          "Explore example sales workflows for software, logistics and real estate teams using leads, quotations and follow-ups.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/customers" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/customers" }],
-  }),
+  head: () => pageHead("/customers", "Sales CRM Use Cases & Follow-Up Examples | SalesFlow Hub", "See how sales teams assign enquiries, schedule demos and record buyer objections. Follow practical examples from the first call to the next decision."),
   component: CustomersPage,
 });
 

@@ -1,28 +1,10 @@
+import { pageHead } from "@/lib/page-head";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "@/components/reveal";
 import { PageShell } from "@/components/site";
 
 export const Route = createFileRoute("/compare")({
-  head: () => ({
-    meta: [
-      { title: "Why SalesFlow Hub — SalesFlow Hub" },
-      {
-        name: "description",
-        content:
-          "See how SalesFlow Hub compares to managing sales in spreadsheets or heavyweight traditional CRMs — simple for reps, powerful for managers.",
-      },
-      { property: "og:title", content: "Why SalesFlow Hub — SalesFlow Hub" },
-      {
-        property: "og:description",
-        content:
-          "SalesFlow Hub vs spreadsheets and traditional CRMs — simple for reps, powerful for managers, built for Indian sales teams.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/compare" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/compare" }],
-  }),
+  head: () => pageHead("/compare", "CRM vs Spreadsheets for Growing Teams | SalesFlow Hub", "Compare spreadsheets, traditional CRM software and SalesFlow Hub for importing leads, updating deals and managing a growing sales team."),
   component: ComparePage,
 });
 

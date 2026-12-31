@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { useState, type CSSProperties } from "react";
@@ -5,26 +6,7 @@ import { PageShell } from "@/components/site";
 import { Reveal } from "@/components/reveal";
 
 export const Route = createFileRoute("/pricing")({
-  head: () => ({
-    meta: [
-      { title: "Pricing — SalesFlow Hub" },
-      {
-        name: "description",
-        content:
-          "Simple, transparent workspace pricing in Indian rupees. 7-day free trial, Starter ₹499/mo, Growth ₹1,499/mo, Pro ₹2,999/mo.",
-      },
-      { property: "og:title", content: "Pricing — SalesFlow Hub" },
-      {
-        property: "og:description",
-        content:
-          "Simple, transparent workspace pricing in Indian rupees. 7-day free trial, Starter ₹499/mo, Growth ₹1,499/mo, Pro ₹2,999/mo.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/pricing" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/pricing" }],
-  }),
+  head: () => pageHead("/pricing", "CRM Pricing in India | SalesFlow Hub Plans from ₹499", "Compare Starter, Growth and Pro workspace pricing in rupees. See monthly and annual costs and start a 7-day free trial for your sales team."),
   component: PricingPage,
 });
 

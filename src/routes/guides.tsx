@@ -1,27 +1,10 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 import { Reveal } from "@/components/reveal";
 
 export const Route = createFileRoute("/guides")({
-  head: () => ({
-    meta: [
-      { title: "Sales Guides & Resources — SalesFlow Hub" },
-      {
-        name: "description",
-        content:
-          "Practical guides for Indian sales teams: moving off spreadsheets, weekly pipeline reviews, honest forecasting, and field follow-ups that never slip.",
-      },
-      { property: "og:title", content: "Sales Guides & Resources — SalesFlow Hub" },
-      {
-        property: "og:description",
-        content: "Free playbooks for sales managers — pipeline hygiene, forecasting and follow-up discipline.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/guides" },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: "/guides" }],
-  }),
+  head: () => pageHead("/guides", "Practical Sales CRM Guides for Indian Teams | SalesFlow Hub", "Move from Excel to CRM, run weekly sales reviews and plan field follow-ups with step-by-step guides for Indian sales managers and reps."),
   component: Guides,
 });
 

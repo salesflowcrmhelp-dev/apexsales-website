@@ -89,6 +89,10 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     const url = new URL(request.url);
+    if (url.hostname === "www.salesflowhub.cloud" && ["GET", "HEAD"].includes(request.method) && !url.pathname.startsWith("/api/")) {
+      url.hostname = "salesflowhub.cloud";
+      return Response.redirect(url.href, 301);
+    }
     const isPublicHtmlGet =
       request.method === "GET" &&
       !url.pathname.startsWith("/api/") &&
@@ -96,7 +100,7 @@ export default {
       !request.headers.has("cookie");
     const cache = isPublicHtmlGet ? getEdgeCache() : undefined;
     const cacheKey = isPublicHtmlGet
-      ? new Request(url.origin + url.pathname + url.search, { method: "GET" })
+      ? new Request(url.origin + "/__cache/seo-v1" + url.pathname + url.search, { method: "GET" })
       : undefined;
 
     if (cache && cacheKey) {

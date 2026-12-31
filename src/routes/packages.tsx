@@ -1,29 +1,11 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 import { Reveal } from "@/components/reveal";
 
 export const Route = createFileRoute("/packages")({
-  head: () => ({
-    meta: [
-      { title: "Workspace Packages — Starter, Growth & Pro — SalesFlow Hub" },
-      {
-        name: "description",
-        content:
-          "Compare SalesFlow Hub workspace plans: Starter ₹499/mo (5 seats), Growth ₹1,499/mo (15 seats), and Pro ₹2,999/mo (30 seats). 7-day free trial.",
-      },
-      { property: "og:title", content: "Workspace Packages — SalesFlow Hub" },
-      {
-        property: "og:description",
-        content:
-          "Compare SalesFlow Hub workspace plans: Starter ₹499/mo, Growth ₹1,499/mo, and Pro ₹2,999/mo with a 7-day free trial.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/packages" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/packages" }],
-  }),
+  head: () => pageHead("/packages", "CRM Plan Features, Seats & Lead Limits | SalesFlow Hub", "Choose a CRM workspace by team size, lead volume and reporting needs. Compare included seats, lead limits and features across three SalesFlow Hub plans."),
   component: PackagesPage,
 });
 
