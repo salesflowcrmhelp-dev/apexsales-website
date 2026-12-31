@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -3 104 104" fill="#061424" role="img" aria-label="SalesFlow Hub">
-<style>@media(prefers-color-scheme:dark){svg{fill:white}}</style><g fill="#ff7400"><path d="M71 14Q60 13 52 21L29 44Q22 51 29 55Q32 57 36 56L48 68L45 71Q33 83 21 73L5 57Q-4 48 5 38L39 5Q49 -5 60 4Z"/><path transform="rotate(180 50 49)" d="M71 14Q60 13 52 21L29 44Q22 51 29 55Q32 57 36 56L48 68L45 71Q33 83 21 73L5 57Q-4 48 5 38L39 5Q49 -5 60 4Z"/></g>
+<style>@media(prefers-color-scheme:dark){svg{fill:white}}</style><g fill="#32baff"><path d="M71 14Q60 13 52 21L29 44Q22 51 29 55Q32 57 36 56L48 68L45 71Q33 83 21 73L5 57Q-4 48 5 38L39 5Q49 -5 60 4Z"/><path fill="#1966ef" transform="rotate(180 50 49)" d="M71 14Q60 13 52 21L29 44Q22 51 29 55Q32 57 36 56L48 68L45 71Q33 83 21 73L5 57Q-4 48 5 38L39 5Q49 -5 60 4Z"/></g>
 <rect x="40" y="39" width="20" height="20" rx="4" transform="rotate(45 50 49)"/>
 </svg>
