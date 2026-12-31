@@ -5,7 +5,6 @@ import { Bookmark, Medal, TrendingUp, Target, Clock, Gift, Pencil } from "lucide
 import { PageShell } from "@/components/site";
 import { Reveal, CountUp } from "@/components/reveal";
 import { ProductTour } from "@/components/product-tour";
-import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
   head: () => pageHead("/", "Sales CRM for Indian Teams | SalesFlow Hub", "Track leads, assign follow-ups and review sales targets in one CRM. Start a 7-day free trial. Plans from ₹499 a month for up to 5 users."),
@@ -603,13 +602,16 @@ function DemoForm() {
     }
     setStatus("sending");
     setError("");
-    const { error: insertError } = await supabase.from("demo_leads").insert({
-      name,
-      email,
-      company: form.company.trim() || null,
-      message: form.message.trim() || null,
-    });
-    if (insertError) {
+    try {
+      const { supabase } = await import("@/integrations/supabase/client");
+      const { error: insertError } = await supabase.from("demo_leads").insert({
+        name,
+        email,
+        company: form.company.trim() || null,
+        message: form.message.trim() || null,
+      });
+      if (insertError) throw insertError;
+    } catch {
       setStatus("error");
       setError("Something went wrong on our side. Please try again in a moment.");
       return;

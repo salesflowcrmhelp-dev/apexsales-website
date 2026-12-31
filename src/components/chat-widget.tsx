@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import ReactMarkdown from "react-markdown";
+import { lazy, Suspense } from "react";
+const ReactMarkdown = lazy(() => import("react-markdown").catch(() => ({
+  default: ({ children }: { children?: string }) => <span>{children}</span>,
+})));
 
 const logoMark = "/favicon.svg?v=hub-blue1";
 
@@ -265,7 +268,7 @@ export function ChatWidget() {
                     />
                     <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-white px-3.5 py-2.5 text-sm leading-relaxed text-forest ring-1 ring-black/5">
                       <div className="space-y-2 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:leading-relaxed [&_p+&>strong]:text-forest [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-4">
-                        <ReactMarkdown>{m.content}</ReactMarkdown>
+                        <Suspense fallback={<span>{m.content}</span>}><ReactMarkdown>{m.content}</ReactMarkdown></Suspense>
                       </div>
                     </div>
                   </div>
