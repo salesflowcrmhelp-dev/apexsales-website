@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import logoMark from "@/assets/logo-mark.png";
+
+const logoMark = "/favicon.svg?v=hub-blue1";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -193,7 +194,7 @@ export function ChatWidget() {
             />
             <div
               key={`avatar-${animRunId}`}
-              className="chat-avatar-in relative rounded-xl bg-white/10 p-1 ring-1 ring-white/25"
+              className="chat-avatar-in relative rounded-xl bg-white p-1 ring-1 ring-white/25"
             >
               <img src={logoMark} alt="" width={28} height={28} className="size-7 rounded-lg" />
               <span className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-forest bg-vivid" />
@@ -260,7 +261,7 @@ export function ChatWidget() {
                       alt=""
                       width={22}
                       height={22}
-                      className="mb-0.5 size-[22px] shrink-0 rounded-md ring-1 ring-black/10"
+                      className="mb-0.5 size-[22px] shrink-0 rounded-md bg-white p-0.5 ring-1 ring-vivid/15"
                     />
                     <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-white px-3.5 py-2.5 text-sm leading-relaxed text-forest ring-1 ring-black/5">
                       <div className="space-y-2 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:leading-relaxed [&_p+&>strong]:text-forest [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-4">
@@ -278,7 +279,7 @@ export function ChatWidget() {
                   alt=""
                   width={22}
                   height={22}
-                  className="mb-0.5 size-[22px] shrink-0 rounded-md ring-1 ring-black/10"
+                  className="mb-0.5 size-[22px] shrink-0 rounded-md bg-white p-0.5 ring-1 ring-vivid/15"
                 />
                 <div className="flex w-fit items-center gap-1.5 rounded-2xl rounded-tl-md bg-white px-3.5 py-3 ring-1 ring-black/5">
                   <span className="chat-dot size-1.5 rounded-full bg-moss" />
