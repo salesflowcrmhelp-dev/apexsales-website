@@ -437,13 +437,13 @@ export function ChatWidget() {
             <rect x="20" y="42" width="24" height="14" rx="7" fill="currentColor" />
             {/* Robot head & dark visor */}
             <rect x="15" y="16" width="34" height="26" rx="10" fill="currentColor" />
-            <rect x="19" y="20" width="26" height="16" rx="6" fill="#0d261a" />
+            <rect x="19" y="20" width="26" height="16" rx="6" fill="#061424" />
             {/* Glowing eyes & smile */}
-            <rect x="24" y="25" width="4.5" height="6" rx="2.2" fill="#3be27a" className="chat-bot-eye" />
-            <rect x="35.5" y="25" width="4.5" height="6" rx="2.2" fill="#3be27a" className="chat-bot-eye" />
+            <rect x="24" y="25" width="4.5" height="6" rx="2.2" fill="#32baff" className="chat-bot-eye" />
+            <rect x="35.5" y="25" width="4.5" height="6" rx="2.2" fill="#32baff" className="chat-bot-eye" />
             <path
               d="M27.5 33.5 Q32 36.2 36.5 33.5"
-              stroke="#3be27a"
+              stroke="#32baff"
               strokeWidth="2"
               strokeLinecap="round"
             />

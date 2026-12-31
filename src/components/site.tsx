@@ -60,7 +60,7 @@ export function SiteHeader() {
           </Link>
           <a
             href="https://app.salesflowhub.cloud/login"
-            className="btn-shine inline-flex items-center rounded-full bg-forest px-4 py-2 text-sm font-semibold text-paper shadow-sm transition-colors hover:bg-forest/90"
+            className="btn-shine inline-flex items-center rounded-full bg-vivid px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors"
           >
             Login
           </a>
@@ -179,9 +179,9 @@ export function PageShell({ children }: { children: React.ReactNode }) {
         {/* fine dot texture, fading out toward the content */}
         <div className="dot-grid absolute inset-0 opacity-70" />
         {/* soft orbs */}
-        <div className="orb-a glow-a absolute -top-28 -left-24 h-[26rem] w-[26rem] rounded-full bg-vivid/20 blur-3xl" />
+        <div className="orb-a glow-a absolute -top-28 -left-24 h-[26rem] w-[26rem] rounded-full bg-[var(--brand-sky)]/15 blur-3xl" />
         <div className="orb-b absolute top-44 -right-32 h-[24rem] w-[24rem] rounded-full bg-mist blur-3xl" />
-        <div className="orb-c absolute top-[60%] left-[8%] h-80 w-80 rounded-full bg-moss/15 blur-3xl" />
+        <div className="orb-c absolute top-[60%] left-[8%] h-80 w-80 rounded-full bg-vivid/10 blur-3xl" />
         <div className="orb-b absolute bottom-[-6rem] right-[18%] h-72 w-72 rounded-full bg-vivid/15 blur-3xl" />
         <div className="orb-a absolute top-[35%] left-[45%] h-64 w-64 rounded-full bg-mist/80 blur-3xl" />
       </div>
