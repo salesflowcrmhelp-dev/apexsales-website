@@ -400,7 +400,7 @@ const STATS: {
   { value: 7, label: "days to try Starter" },
   { value: 5, label: "seats on Starter" },
   { value: 1000, label: "leads on Starter" },
-  { value: 499, prefix: "₹", label: "per month after trial, GST extra" },
+  { value: 499, prefix: "₹", label: "per month after trial" },
 ];
 
 function Stats() {
