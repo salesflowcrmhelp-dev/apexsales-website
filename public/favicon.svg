@@ -1,5 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 320" role="img" aria-label="SalesFlow Hub">
-  <path fill="#061343" d="M316 7H146C71 7 32 51 32 110C32 160 69 195 125 195H188C220 195 220 240 188 240H35L8 313H177C242 313 289 274 289 216C289 163 254 127 196 127H135C103 127 103 82 135 82H278Z"/>
-  <path fill="#ff6200" d="M332 7H537L510 82H352V137H471V195H352V313H267V295C314 254 315 180 267 136V94H287Z"/>
-  <circle fill="#ff6200" cx="494" cy="166" r="44"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -3 104 104" fill="#061424" role="img" aria-label="SalesFlow Hub">
+<style>@media(prefers-color-scheme:dark){svg{fill:white}}</style><g fill="#ff7400"><path d="M71 14Q60 13 52 21L29 44Q22 51 29 55Q32 57 36 56L48 68L45 71Q33 83 21 73L5 57Q-4 48 5 38L39 5Q49 -5 60 4Z"/><path transform="rotate(180 50 49)" d="M71 14Q60 13 52 21L29 44Q22 51 29 55Q32 57 36 56L48 68L45 71Q33 83 21 73L5 57Q-4 48 5 38L39 5Q49 -5 60 4Z"/></g>
+<rect x="40" y="39" width="20" height="20" rx="4" transform="rotate(45 50 49)"/>
 </svg>
