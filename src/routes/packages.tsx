@@ -132,7 +132,7 @@ function PackagesPage() {
           </h1>
           <p className="mx-auto mt-5 max-w-[50ch] text-base text-moss sm:text-lg">
             No per-seat multiplier surprises. Pick the workspace tier that fits your team — start
-            with a 7-day free trial, or save 2 months free on annual billing. GST extra.
+            with a 7-day free trial, or save two months with annual billing. We currently do not charge GST.
           </p>
         </section>
       </Reveal>
