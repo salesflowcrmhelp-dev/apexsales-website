@@ -163,7 +163,7 @@ export function SiteFooter() {
         <div className="mt-10 flex flex-col gap-2 border-t border-black/5 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-moss">© 2026 SalesFlow Hub. All rights reserved.</p>
           <p className="text-xs text-moss">
-            Made in India · Prices in INR, GST extra as applicable
+            Made in India · Prices in INR · No GST charged on subscriptions
           </p>
         </div>
       </div>

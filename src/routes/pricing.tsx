@@ -94,8 +94,8 @@ const FAQS = [
     a: "Manual payments do not renew automatically. You can use the workspace until the paid period ends unless you ask for earlier closure. Contact support about available exports or deletion.",
   },
   {
-    q: "Is GST included?",
-    a: "Prices shown are exclusive of GST. Applicable GST is added on invoices for Indian businesses.",
+    q: "Do you charge GST?",
+    a: "We currently do not charge GST on SalesFlow Hub subscriptions. You pay the listed price for your billing cycle, less any applicable discount. We do not issue GST tax invoices.",
   },
   {
     q: "Need more than 30 seats?",

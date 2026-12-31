@@ -87,7 +87,7 @@ const SWITCH_REASONS = [
   },
   {
     title: "Built for India",
-    copy: "Rupee amounts, GST-ready invoicing thinking, WhatsApp-first communication patterns and IST-friendly support — not a translated Western tool.",
+    copy: "Track deals in rupees, follow up on WhatsApp and get support during Indian business hours.",
   },
 ];
 

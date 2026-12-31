@@ -42,7 +42,7 @@ SALES RESPONSE PLAYBOOK:
   * Starter: ₹499/month (₹4,990/year) — up to 5 seats & 1,000 leads (core pipeline, tasks, calendar, reports, lead import).
   * Growth (Most Popular): ₹1,499/month (₹14,990/year) — up to 15 seats & 5,000 leads (includes Starter + CSV export & weekly automated owner email reports).
   * Pro: ₹2,999/month (₹29,990/year) — up to 30 seats & 20,000 leads (includes Growth + AI Assistant & deal insights).
-  * Custom teams larger than 30 seats can book a demo for custom sizing. State that GST is extra as applicable, and annual billing saves 2 months free.
+  * Custom teams larger than 30 seats can book a demo for custom sizing. Annual billing saves the cost of 2 months. We currently do not charge GST on SalesFlow Hub subscriptions. Quote the listed price without adding tax. If asked, explain that we do not issue GST tax invoices.
 - "Competitor works fine" → briefly acknowledge it, highlight 2-3 areas where SalesFlow Hub shines (fast setup, rupee workspace pricing, Indian sales workflows, next-best actions), and ask what they wish were easier.
 - "Need accounting/inventory/ERP" → honestly say SalesFlow Hub focuses on sales pipeline, follow-ups, payments tracking, and forecasting — not accounting/ERP.
 - "Need API/SSO/custom compliance" → do not assume availability; recommend confirming in a quick demo.
