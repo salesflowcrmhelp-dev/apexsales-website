@@ -34,8 +34,8 @@ export function SiteHeader() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-3 py-3 sm:px-6">
         <Link to="/" onClick={close} className="flex items-center gap-2">
           <span className="flex items-center gap-2">
-            <img src={logoMark} alt="" width={32} height={32} className="size-7 sm:size-8" />
-            <span className="font-display text-base text-forest sm:text-xl">SalesFlow <span style={{color:"#c2410c"}}>Hub</span></span>
+            <img src={logoMark} alt="" width={32} height={32} className="h-7 w-9 sm:h-8 sm:w-11" />
+            <span className="font-display text-base font-extrabold tracking-tight text-[#061343] sm:text-xl">SalesFlow <span style={{color:"#e65300"}}>Hub</span></span>
           </span>
         </Link>
         <nav className="hidden items-center gap-1 text-sm font-medium text-moss lg:flex">
@@ -111,8 +111,8 @@ export function SiteFooter() {
           <div className="lg:col-span-1">
             <div className="flex items-center gap-2">
               <span className="flex items-center gap-2">
-                <img src={logoMark} alt="" width={32} height={32} loading="lazy" className="size-8" />
-                <p className="font-display text-lg">SalesFlow <span style={{color:"#c2410c"}}>Hub</span></p>
+                <img src={logoMark} alt="" width={32} height={32} loading="lazy" className="h-8 w-11" />
+                <p className="font-display text-lg font-extrabold tracking-tight text-[#061343]">SalesFlow <span style={{color:"#e65300"}}>Hub</span></p>
               </span>
             </div>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-moss">
