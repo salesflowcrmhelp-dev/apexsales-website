@@ -60,7 +60,6 @@ function Hero() {
           >
             Book a Demo
           </Link>
-          <a href="https://app.salesflowhub.cloud/login" className="inline-flex min-h-11 items-center px-4 text-sm font-semibold text-forest underline underline-offset-4">Login</a>
         </div>
         <p className="mt-5 text-xs font-medium text-moss">
           No card required · <Link to="/pricing" className="underline underline-offset-4">Plans from ₹499/month</Link>
