@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
@@ -50,26 +51,7 @@ const PRODUCT_FAQS = [
 
 
 export const Route = createFileRoute("/product")({
-  head: () => ({
-    meta: [
-      { title: "Product — SalesFlow Hub" },
-      {
-        name: "description",
-        content:
-          "Pipeline, AI insights, forecasting, automation, targets and activity tracking — explore everything inside the SalesFlow Hub revenue intelligence CRM.",
-      },
-      { property: "og:title", content: "Product — SalesFlow Hub" },
-      {
-        property: "og:description",
-        content:
-          "Pipeline, AI insights, forecasting, automation, targets and activity tracking — explore everything inside the SalesFlow Hub revenue intelligence CRM.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/product" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/product" }],
-  }),
+  head: () => pageHead("/product", "Lead Management & Sales Pipeline Software | SalesFlow Hub", "Explore lead tracking, follow-up reminders, sales forecasts and team targets. See how SalesFlow Hub helps reps manage deals from enquiry to close."),
   component: ProductPage,
 });
 

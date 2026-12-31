@@ -1,28 +1,10 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 import { Reveal } from "@/components/reveal";
 
 export const Route = createFileRoute("/blog")({
-  head: () => ({
-    meta: [
-      { title: "Blog — SalesFlow Hub" },
-      {
-        name: "description",
-        content:
-          "Practical notes on pipeline hygiene, forecasting discipline, and running a modern revenue team — from the SalesFlow Hub team.",
-      },
-      { property: "og:title", content: "Blog — SalesFlow Hub" },
-      {
-        property: "og:description",
-        content:
-          "Practical notes on pipeline hygiene, forecasting discipline, and running a modern revenue team.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/blog" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/blog" }],
-  }),
+  head: () => pageHead("/blog", "Sales Forecasting & Pipeline Tips | SalesFlow Hub Blog", "Learn how to run a Friday forecast review, define pipeline stages and write call notes that help the next sales rep follow up."),
   component: BlogPage,
 });
 

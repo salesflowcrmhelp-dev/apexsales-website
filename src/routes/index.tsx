@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type CSSProperties } from "react";
 import { Bookmark, Medal, TrendingUp, Target, Clock, Gift, Pencil } from "lucide-react";
@@ -7,28 +8,7 @@ import { ProductTour } from "@/components/product-tour";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      {
-        title: "SalesFlow Hub | Sales CRM for Indian Teams",
-      },
-      {
-        name: "description",
-        content:
-          "Track leads, assign follow-ups and review sales targets with SalesFlow Hub. Start a free 7-day trial. Plans from ₹499 a month for up to 5 users.",
-      },
-      { property: "og:title", content: "SalesFlow Hub | Sales CRM for Indian Teams" },
-      {
-        property: "og:description",
-        content:
-          "Know who to call next. SalesFlow Hub is the revenue intelligence CRM for modern sales teams.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-  }),
+  head: () => pageHead("/", "Sales CRM for Indian Teams | SalesFlow Hub", "Track leads, assign follow-ups and review sales targets in one CRM. Start a 7-day free trial. Plans from ₹499 a month for up to 5 users."),
   component: Index,
 });
 

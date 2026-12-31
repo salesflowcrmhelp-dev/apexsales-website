@@ -1,27 +1,9 @@
+import { pageHead } from "@/lib/page-head";
 import { createFileRoute } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 
 export const Route = createFileRoute("/privacy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy Policy — SalesFlow Hub" },
-      {
-        name: "description",
-        content:
-          "How SalesFlow Hub collects, uses, and protects your data. Plain-language privacy policy for the SalesFlow Hub revenue intelligence CRM.",
-      },
-      { property: "og:title", content: "Privacy Policy — SalesFlow Hub" },
-      {
-        property: "og:description",
-        content:
-          "How SalesFlow Hub collects, uses, and protects your data. Plain-language privacy policy for the SalesFlow Hub revenue intelligence CRM.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "/privacy" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: "/privacy" }],
-  }),
+  head: () => pageHead("/privacy", "Privacy Policy | SalesFlow Hub", "Read how SalesFlow Hub handles personal information, protects sales data and responds to privacy questions and requests."),
   component: PrivacyPage,
 });
 
