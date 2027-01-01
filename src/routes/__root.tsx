@@ -1,3 +1,4 @@
+import { WebsiteAnalytics } from "@/components/website-analytics";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -80,6 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
+      { name: "google-site-verification", content: "WOvZULu7nSRFEymiEQS7MWjOkGQOrqQGNGgJ81KCWTg" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "SalesFlow Hub — Revenue Intelligence CRM" },
       {
@@ -154,6 +156,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <WebsiteAnalytics />
     </QueryClientProvider>
   );
 }

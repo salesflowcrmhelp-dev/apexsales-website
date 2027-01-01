@@ -617,6 +617,7 @@ function DemoForm() {
       return;
     }
     setStatus("done");
+    window.dispatchEvent(new Event("sfh:demo-success"));
   }
 
   const inputClass =
