@@ -11,17 +11,12 @@ import {
   Zap,
   Timer,
 } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+
 
 const PRODUCT_FAQS = [
   {
     q: "How long does setup take?",
-    a: "Most teams are live the same day. Import your deals from a spreadsheet, set your sales stages once, and the dashboard starts tracking from your very first entry.",
+    a: "Start with a small CSV import. Check that the lead owner, stage and next follow-up are correct before you import the rest. Setup time depends on the size and quality of your list.",
   },
   {
     q: "Will my team actually use it, or will it become another spreadsheet?",
@@ -51,7 +46,7 @@ const PRODUCT_FAQS = [
 
 
 export const Route = createFileRoute("/product")({
-  head: () => pageHead("/product", "Lead Management & Sales Pipeline Software | SalesFlow Hub", "Explore lead tracking, follow-up reminders, sales forecasts and team targets. See how SalesFlow Hub helps reps manage deals from enquiry to close."),
+  head: () => pageHead("/product", "Lead Management & Sales Pipeline Software | SalesFlow Hub", "Explore lead tracking, follow-up reminders, sales forecasts and team targets. See how SalesFlow Hub helps reps manage deals from enquiry to close.", { questions: PRODUCT_FAQS }),
   component: ProductPage,
 });
 
@@ -871,26 +866,18 @@ function ProductPage() {
           The things sales teams ask us most before switching.
         </p>
         <Reveal className="mt-6">
-          <Accordion type="single" collapsible className="space-y-3">
+          <div className="space-y-3">
             {PRODUCT_FAQS.map((f) => (
-              <AccordionItem
-                key={f.q}
-                value={f.q}
-                className="rounded-[min(1.2vw,18px)] border-none bg-white/55 px-5 ring-1 ring-black/5 backdrop-blur-lg transition-colors hover:bg-white/75"
-              >
-                <AccordionTrigger className="py-4 text-left font-display text-base text-forest hover:no-underline sm:text-lg">
-                  {f.q}
-                </AccordionTrigger>
-                <AccordionContent className="pb-5 text-sm leading-relaxed text-moss">
-                  {f.a}
-                </AccordionContent>
-              </AccordionItem>
+              <details key={f.q} className="rounded-2xl bg-white/55 px-5 ring-1 ring-black/5 open:bg-white/75">
+                <summary className="cursor-pointer py-4 font-display text-base text-forest sm:text-lg">{f.q}</summary>
+                <p className="pb-5 text-sm leading-relaxed text-moss">{f.a}</p>
+              </details>
             ))}
-          </Accordion>
+          </div>
         </Reveal>
         <p className="mt-5 text-sm text-moss">
           Something else on your mind?{" "}
-          <Link to="/packages" className="font-semibold text-forest underline underline-offset-4">
+          <Link to="/" hash="demo" className="font-semibold text-forest underline underline-offset-4">
             Ask us in a demo
           </Link>
           {" "}— or use the chat, bottom-right.
@@ -905,7 +892,7 @@ function ProductPage() {
             Book a 20-minute demo and we'll load a sample of your deals to show real insights.
           </p>
           <Link
-            to="/pricing"
+            to="/" hash="demo"
             className="mt-6 inline-flex items-center rounded-full bg-vivid px-6 py-3 text-sm font-semibold text-forest ring-1 ring-vivid transition-transform hover:scale-[1.02]"
           >
             Book a demo

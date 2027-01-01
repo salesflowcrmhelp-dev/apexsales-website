@@ -2,7 +2,19 @@ const origin = "https://salesflowhub.cloud";
 const image = origin + "/salesflow-social.png";
 const alt = "SalesFlow Hub sales CRM for Indian teams — new enquiry, demo and follow-up";
 
-export function pageHead(path: string, title: string, description: string) {
+type PageData = {
+  questions?: ReadonlyArray<{ q: string; a: string }>;
+  plans?: ReadonlyArray<{ name: string; price: string; tagline: string }>;
+  guides?: ReadonlyArray<{ id: string; title: string }>;
+};
+
+const labels: Record<string, string> = {
+  "/product": "CRM features", "/customers": "Use cases", "/pricing": "Pricing",
+  "/packages": "Workspace packages", "/blog": "Sales blog", "/guides": "Sales guides",
+  "/privacy": "Privacy policy", "/compare": "Compare CRM options", "/assistant": "AI sales assistant",
+};
+
+export function pageHead(path: string, title: string, description: string, data: PageData = {}) {
   const url = origin + path;
   return {
     meta: [
@@ -25,19 +37,48 @@ export function pageHead(path: string, title: string, description: string) {
       { name: "twitter:image:alt", content: alt },
     ],
     links: [{ rel: "canonical", href: url }],
-    scripts: path === "/" ? [{
+    scripts: [{
       type: "application/ld+json",
       children: JSON.stringify({
         "@context": "https://schema.org",
         "@graph": [
-          { "@type": "Organization", "@id": origin + "/#org", name: "SalesFlow Hub", url, logo: origin + "/salesflow-hub.svg" },
-          { "@type": "WebSite", "@id": origin + "/#website", name: "SalesFlow Hub", url, inLanguage: "en-IN", publisher: { "@id": origin + "/#org" } },
-          { "@type": "SoftwareApplication", name: "SalesFlow Hub", url, description, image,
+          { "@type": "Organization", "@id": origin + "/#org", name: "SalesFlow Hub", url: origin + "/", logo: origin + "/salesflow-hub.svg" },
+          { "@type": "WebSite", "@id": origin + "/#website", name: "SalesFlow Hub", url: origin + "/", inLanguage: "en-IN", publisher: { "@id": origin + "/#org" } },
+          {
+            "@type": data.guides || path === "/blog" ? "CollectionPage" : "WebPage",
+            "@id": url + "#page", url, name: title, description, inLanguage: "en-IN",
+            isPartOf: { "@id": origin + "/#website" },
+            about: { "@id": origin + "/#crm" },
+            breadcrumb: labels[path] ? { "@id": url + "#breadcrumb" } : undefined,
+            hasPart: data.questions?.map(({q,a}) => ({
+              "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a }
+            })),
+            mainEntity: data.guides ? {
+              "@type": "ItemList",
+              itemListElement: data.guides.map((g,i) => ({
+                "@type": "ListItem", position: i + 1, url: url + "#" + g.id, name: g.title
+              }))
+            } : undefined,
+          },
+          ...(labels[path] ? [{
+            "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: origin + "/" },
+              { "@type": "ListItem", position: 2, name: labels[path], item: url },
+            ]
+          }] : []),
+          { "@type": "SoftwareApplication", "@id": origin + "/#crm", name: "SalesFlow Hub",
+            url: origin + "/", image,
+            description: "Sales CRM for Indian teams to manage leads, follow-ups, sales pipelines and targets.",
             applicationCategory: "BusinessApplication", operatingSystem: "Web",
             publisher: { "@id": origin + "/#org" },
-            offers: { "@type": "Offer", name: "Starter monthly workspace", price: "499", priceCurrency: "INR", url: origin + "/pricing" } },
+            offers: data.plans?.map(plan => ({
+              "@type": "Offer", name: plan.name + " monthly workspace", description: plan.tagline,
+              price: plan.price.replace(/[^0-9]/g, ""), priceCurrency: "INR", url,
+            })) ?? (path === "/" ? { "@type": "Offer", name: "Starter monthly workspace", price: "499", priceCurrency: "INR", url: origin + "/pricing" } : undefined)
+          },
         ],
-      }),
-    }] : [],
+      }).replace(/</g, "\\u003c"),
+    }],
   };
 }

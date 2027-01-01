@@ -6,7 +6,7 @@ import { PageShell } from "@/components/site";
 import { Reveal } from "@/components/reveal";
 
 export const Route = createFileRoute("/pricing")({
-  head: () => pageHead("/pricing", "CRM Pricing in India | SalesFlow Hub Plans from ₹499", "Compare Starter, Growth and Pro workspace pricing in rupees. See monthly and annual costs and start a 7-day free trial for your sales team."),
+  head: () => pageHead("/pricing", "CRM Pricing in India | SalesFlow Hub Plans from ₹499", "Compare Starter, Growth and Pro workspace pricing in rupees. See monthly and annual costs and start a 7-day free trial for your sales team.", { questions: FAQS, plans: PLANS }),
   component: PricingPage,
 });
 
@@ -98,15 +98,14 @@ function PricingPage() {
             Pricing
           </span>
           <h1 className="mx-auto mt-5 max-w-[22ch] font-display text-3xl leading-[1.1] text-pretty sm:text-5xl">
-            Simple workspace pricing, in rupees.
+            Sales CRM pricing for Indian teams
           </h1>
           <span
             className="anim-bar mx-auto mt-5 block h-1.5 w-16 rounded-full bg-vivid"
             style={{ "--bar-w": "4rem", ...delayStyle(0.25) } as CSSProperties}
           />
           <p className="anim-fade mx-auto mt-5 max-w-[50ch] text-base text-moss sm:text-lg" style={delayStyle(0.35)}>
-            Flat monthly workspace plans for your whole sales team — start with a 7-day Starter trial,
-            save 2 months on annual billing.
+            Plans start at ₹499 per workspace per month. Try Starter free for 7 days without a card. Annual plans cost the same as 10 monthly payments.
           </p>
         </Reveal>
       </section>
@@ -194,6 +193,23 @@ function PricingPage() {
             </Link>
           </p>
         </Reveal>
+      </section>
+
+      <section id="choose-plan" aria-labelledby="plan-choice" className="mt-10 scroll-mt-24 rounded-3xl bg-white/70 p-6 ring-1 ring-black/5 sm:p-9">
+        <h2 id="plan-choice" className="font-display text-2xl text-forest">Which CRM plan fits my team?</h2>
+        <p className="mt-3 max-w-3xl text-moss">Check both your seat count and your lead volume. Then check which features you need. Here are three examples.</p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+          {[
+            ["4 reps, 800 leads", "Starter", "For ₹499 a month, four reps and their manager can share five seats and track up to 1,000 leads."],
+            ["8 users, 3,000 leads", "Growth", "Growth covers up to 15 seats and 5,000 leads for ₹1,499 a month. It also includes CSV exports and weekly owner reports."],
+            ["12 users, 8,000 leads", "Pro", "This team fits the Growth seat limit but exceeds its lead limit. Pro covers up to 20,000 leads and 30 seats for ₹2,999 a month."],
+          ].map(([example, plan, reason]) => <div key={plan}>
+            <h3 className="font-display text-lg text-forest">{example}</h3>
+            <p className="mt-1 text-sm font-semibold text-moss">{plan}</p>
+            <p className="mt-2 text-sm leading-relaxed text-forest">{reason}</p>
+          </div>)}
+        </div>
+        <Link to="/packages" className="mt-6 inline-block font-semibold underline underline-offset-4">See all plan limits and features</Link>
       </section>
 
       <section id="faq" className="py-12">

@@ -7,7 +7,7 @@ import { Reveal, CountUp } from "@/components/reveal";
 import { ProductTour } from "@/components/product-tour";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead("/", "Sales CRM for Indian Teams | SalesFlow Hub", "Track leads, assign follow-ups and review sales targets in one CRM. Start a 7-day free trial. Plans from ₹499 a month for up to 5 users."),
+  head: () => pageHead("/", "Sales CRM for Indian Teams | SalesFlow Hub", "Track leads, assign follow-ups and review sales targets in one CRM. Start a 7-day free trial. Plans from ₹499 a month for up to 5 users.", { questions: FAQS }),
   component: Index,
 });
 
@@ -23,7 +23,7 @@ function Hero() {
           Know who to call next.
         </h1>
         <p className="mx-auto mt-6 max-w-[52ch] text-base leading-relaxed text-moss sm:text-lg">
-          Track leads, assign follow-ups and see how close your team is to its sales target. Built for Indian sales teams.
+          SalesFlow Hub is a CRM for Indian sales teams. Assign each lead to a rep, schedule the next call and track progress against sales targets.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
@@ -512,6 +512,14 @@ function SecurityTrust() {
 
 const FAQS = [
   {
+    q: "What does SalesFlow Hub do?",
+    a: "SalesFlow Hub keeps enquiries, call notes, deal stages and follow-up dates together. For example, after a demo, a rep can record the buyer’s question and schedule a call for Friday. The manager can see who owns the next step.",
+  },
+  {
+    q: "How much does SalesFlow Hub cost for five users?",
+    a: "Starter costs ₹499 per month for the whole workspace, including up to five seats and 1,000 leads. A five-person team pays ₹499 in total each month.",
+  },
+  {
     q: "How long does setup take?",
     a: "Start with one lead and a follow-up. Importing a larger list takes longer depending on how much cleanup your spreadsheet needs.",
   },
@@ -536,10 +544,10 @@ const FAQS = [
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section className="py-16">
+    <section id="faq" className="scroll-mt-24 py-16">
       <div className="mx-auto mb-10 max-w-2xl text-center">
         <span className="eyebrow">FAQ</span>
-        <h2 className="mt-4 font-display text-3xl text-pretty sm:text-4xl">Questions, answered</h2>
+        <h2 className="mt-4 font-display text-3xl text-pretty sm:text-4xl">SalesFlow Hub CRM questions</h2>
       </div>
       <Reveal>
         <div className="mx-auto max-w-3xl space-y-3">
@@ -554,6 +562,7 @@ function Faq() {
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
+                aria-controls={`answer-${i}`}
                 className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
               >
                 <span className="font-display text-lg">{f.q}</span>
@@ -565,14 +574,17 @@ function Faq() {
                   +
                 </span>
               </button>
-              {isOpen && (
-                <p className="anim-rise px-6 pb-5 text-sm leading-relaxed text-moss">{f.a}</p>
-              )}
+              <p id={`answer-${i}`} hidden={!isOpen} className="anim-rise px-6 pb-5 text-sm leading-relaxed text-moss">{f.a}</p>
             </div>
           );
         })}
         </div>
       </Reveal>
+      <nav aria-label="CRM buying guides" className="mt-6 flex flex-wrap justify-center gap-5 text-sm font-semibold underline underline-offset-4">
+        <Link to="/pricing">Compare workspace costs</Link>
+        <Link to="/guides" hash="leave-spreadsheets">Import leads from Excel</Link>
+        <Link to="/customers">See follow-up examples</Link>
+      </nav>
     </section>
   );
 }

@@ -4,7 +4,7 @@ import { PageShell } from "@/components/site";
 import { Reveal } from "@/components/reveal";
 
 export const Route = createFileRoute("/guides")({
-  head: () => pageHead("/guides", "Practical Sales CRM Guides for Indian Teams | SalesFlow Hub", "Move from Excel to CRM, run weekly sales reviews and plan field follow-ups with step-by-step guides for Indian sales managers and reps."),
+  head: () => pageHead("/guides", "Practical Sales CRM Guides for Indian Teams | SalesFlow Hub", "Move from Excel to CRM, run weekly sales reviews and plan field follow-ups with step-by-step guides for Indian sales managers and reps.", { guides: GUIDES }),
   component: Guides,
 });
 
