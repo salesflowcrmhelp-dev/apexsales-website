@@ -14,7 +14,7 @@ const options = [
   ["SalesFlow Hub","Choose a workspace plan when a team shares a pipeline and wants assigned follow-ups, stage tracking and reports. Check both the user and lead caps.","Starter includes five seats and 1,000 leads for ₹499 per month. Growth includes 15 seats and 5,000 leads for ₹1,499. Pro includes 30 seats and 20,000 leads for ₹2,999.","/pricing","Review plans and limits"],
 ];
 function ComparePage(){
- return <PageShell>
+ return (<PageShell>
    <section className="mx-auto max-w-3xl pt-14 pb-10 text-center">
     <span className="eyebrow">Buyer’s guide · 1 January 2027</span>
     <h1 className="mt-5 font-display text-4xl leading-tight sm:text-5xl">Which CRM pricing model fits your team?</h1>
