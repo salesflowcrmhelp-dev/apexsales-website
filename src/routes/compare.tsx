@@ -4,207 +4,42 @@ import { Reveal } from "@/components/reveal";
 import { PageShell } from "@/components/site";
 
 export const Route = createFileRoute("/compare")({
-  head: () => pageHead("/compare", "CRM vs Spreadsheets for Growing Teams | SalesFlow Hub", "Compare spreadsheets, traditional CRM software and SalesFlow Hub for importing leads, updating deals and managing a growing sales team."),
+  head: () => pageHead("/compare", "Spreadsheet vs Per-User CRM vs SalesFlow Hub | India", "Compare a shared spreadsheet, per-user CRM pricing and SalesFlow Hub workspace plans. See costs for five, six and ten users and try a free calculator."),
   component: ComparePage,
 });
 
-const ROWS: {
-  feature: string;
-  sheets: string;
-  legacy: string;
-  apex: string;
-}[] = [
-  {
-    feature: "Setup time",
-    sheets: "Ready, but breaks as you grow",
-    legacy: "Weeks of configuration, consultants needed",
-    apex: "Create a workspace and import a lead CSV",
-  },
-  {
-    feature: "Keeping data updated",
-    sheets: "Everyone forgets, data goes stale in days",
-    legacy: "Reps resist — too many fields to fill",
-    apex: "Add notes and update stages on the lead",
-  },
-  {
-    feature: "Pipeline visibility for managers",
-    sheets: "You filter, chase and pray before reviews",
-    legacy: "Dashboards exist but need an admin to build",
-    apex: "Pipeline views and target tracking",
-  },
-  {
-    feature: "Forecast accuracy",
-    sheets: "Best guess in a column called 'confidence'",
-    legacy: "Weighted pipeline, but nobody trusts the weights",
-    apex: "Review pipeline value and closed revenue",
-  },
-  {
-    feature: "Next-best actions",
-    sheets: "Your gut feeling at 9 PM",
-    legacy: "Reports tell you what happened, not what to do",
-    apex: "Suggested next steps from notes you provide",
-  },
-  {
-    feature: "Mobile updates from the field",
-    sheets: "Editing a shared sheet on a phone — risky",
-    legacy: "App exists, but nobody enjoys using it",
-    apex: "Update notes and stages from a browser",
-  },
-  {
-    feature: "Price for a 10-person team",
-    sheets: "Free, until one mistake costs a deal",
-    legacy: "Expensive seats plus annual commitments",
-    apex: "7-day trial, Growth ₹1,499/mo for up to 15 seats",
-  },
+const options = [
+  ["Shared spreadsheet","When one person can review every open row, start with a shared sheet. Assign an owner, a stage and a next date. Check who can edit or export the file.","If you already have a spreadsheet tool, a template may add no software cost. Include the time spent merging copies and checking missed calls.","/lead-tracker-template","Download the lead tracker"],
+  ["Per-user CRM","Consider this model when you need only a few seats or a specific integration. Ask whether read-only managers need paid access and which tier includes the integration.","Multiply the quoted rate by paid seats. Check minimum seats, annual commitments, export limits and any setup fees.","/crm-cost-calculator","Try your own quote"],
+  ["SalesFlow Hub","Choose a workspace plan when a team shares a pipeline and wants assigned follow-ups, stage tracking and reports. Check both the user and lead caps.","Starter includes five seats and 1,000 leads for ₹499 per month. Growth includes 15 seats and 5,000 leads for ₹1,499. Pro includes 30 seats and 20,000 leads for ₹2,999.","/pricing","Review plans and limits"],
 ];
-
-const SWITCH_REASONS = [
-  {
-    title: "Reps actually use it",
-    copy: "Give reps one place to record the last conversation, schedule a follow-up and see which leads need attention.",
-  },
-  {
-    title: "Managers see everything",
-    copy: "No more asking 'what's the status of that deal?' on WhatsApp. Every stage change, note and forecast is live for the whole team the moment it happens.",
-  },
-  {
-    title: "Built for India",
-    copy: "Track deals in rupees, follow up on WhatsApp and get support during Indian business hours.",
-  },
-];
-
-function Check() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      className="mt-1 size-4 shrink-0 text-forest"
-    >
-      <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function Cross() {
-  return (
-    <svg
-      viewBox="0 0 20 20"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      className="mt-1 size-4 shrink-0 text-forest/35"
-    >
-      <path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function ComparePage() {
-  return (
-    <PageShell>
-      <section className="pt-14 pb-10 text-center">
-        <Reveal>
-          <span className="eyebrow">Why SalesFlow Hub</span>
-        </Reveal>
-        <Reveal delay={80}>
-          <h1 className="mx-auto mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">
-            The honest comparison for{" "}
-            <span className="text-forest/55">growing sales teams</span>
-          </h1>
-        </Reveal>
-        <Reveal delay={140}>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-moss sm:text-lg">
-            If your pipeline lives in spreadsheets or a heavyweight CRM nobody
-            updates, here is exactly where SalesFlow Hub differs — no marketing
-            fluff.
-          </p>
-        </Reveal>
-      </section>
-
-      <section className="pb-6">
-        <Reveal>
-          <div className="card-solid overflow-x-auto p-2 sm:p-4">
-            <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-              <thead>
-                <tr>
-                  <th className="w-[26%] px-4 py-4 font-display text-base font-extrabold">
-                    What matters
-                  </th>
-                  <th className="w-[24%] px-4 py-4 text-moss">
-                    <span className="text-xs font-semibold tracking-wide uppercase">
-                      Spreadsheets
-                    </span>
-                  </th>
-                  <th className="w-[24%] px-4 py-4 text-moss">
-                    <span className="text-xs font-semibold tracking-wide uppercase">
-                      Traditional CRMs
-                    </span>
-                  </th>
-                  <th className="w-[26%] rounded-t-xl bg-forest/5 px-4 py-4">
-                    <span className="text-xs font-semibold tracking-wide text-forest uppercase">
-                      SalesFlow Hub
-                    </span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {ROWS.map((r) => (
-                  <tr key={r.feature} className="border-t border-black/5">
-                    <td className="px-4 py-4 font-semibold">{r.feature}</td>
-                    <td className="px-4 py-4 text-moss">
-                      <div className="flex gap-2">
-                        <Cross />
-                        <span>{r.sheets}</span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-4 text-moss">
-                      <div className="flex gap-2">
-                        <Cross />
-                        <span>{r.legacy}</span>
-                      </div>
-                    </td>
-                    <td className="rounded-b-xl bg-forest/5 px-4 py-4">
-                      <div className="flex gap-2 font-medium">
-                        <Check />
-                        <span>{r.apex}</span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Reveal>
-      </section>
-
-      <section className="py-16">
-        <Reveal>
-          <div className="text-center">
-            <span className="eyebrow">Why teams switch</span>
-            <h2 className="mt-4 text-3xl font-extrabold sm:text-4xl">
-              Three reasons teams move across
-            </h2>
-          </div>
-        </Reveal>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {SWITCH_REASONS.map((s, i) => (
-            <Reveal key={s.title} delay={i * 90}>
-              <div className="card-solid hover-lift h-full p-7">
-                <span className="grid size-9 place-items-center rounded-lg bg-forest font-display text-sm font-extrabold text-paper">
-                  {i + 1}
-                </span>
-                <h3 className="mt-4 font-display text-lg font-extrabold">
-                  {s.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-moss">{s.copy}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
+function ComparePage(){
+ return (<PageShell>
+   <section className="mx-auto max-w-3xl pt-14 pb-10 text-center">
+    <span className="eyebrow">Buyer’s guide · 1 January 2027</span>
+    <h1 className="mt-5 font-display text-4xl leading-tight sm:text-5xl">Which CRM pricing model fits your team?</h1>
+    <p className="mt-5 text-lg leading-8 text-moss">Compare a shared spreadsheet, a per-user subscription and a SalesFlow Hub workspace. Start with the people who need access and the number of leads they manage.</p>
+   </section>
+   <section className="grid gap-5 md:grid-cols-3">{options.map(([title,fit,cost,href,label])=>
+     <article key={title} className="card-solid flex flex-col rounded-3xl p-6">
+       <h2 className="font-display text-2xl">{title}</h2>
+       <p className="mt-4 leading-7">{fit}</p><p className="my-5 text-sm leading-6 text-moss">{cost}</p>
+       <a href={href} className="mt-auto font-semibold underline underline-offset-4">{label}</a>
+     </article>)}</section>
+   <section className="mx-auto max-w-4xl py-14">
+     <h2 className="font-display text-3xl">What changes when you add one more rep?</h2>
+     <p className="my-5 leading-7">Suppose you have 800 leads and a quote of ₹200 per user per month. This is an illustrative rate. The table compares monthly subscription costs before add-ons and taxes, assuming the same required features are available.</p>
+     <div className="overflow-x-auto rounded-2xl bg-white/75">
+      <table className="w-full text-left text-sm"><caption className="sr-only">Monthly cost for 800 leads in Indian rupees</caption>
+       <thead className="bg-forest text-paper"><tr>{["Users","Per user at ₹200","SalesFlow Hub"].map(h=><th key={h} scope="col" className="p-3">{h}</th>)}</tr></thead>
+       <tbody>{[["5","₹1,000","₹499 · Starter"],["6","₹1,200","₹1,499 · Growth"],["10","₹2,000","₹1,499 · Growth"]].map(([n,q,s])=><tr key={n} className="border-b border-black/10"><th scope="row" className="p-3">{n}</th><td className="p-3">{q}</td><td className="p-3">{s}</td></tr>)}</tbody>
+      </table>
+     </div>
+     <p className="mt-5 leading-7">At six users, the per-user quote costs ₹299 less each month because the sixth seat moves the workspace to Growth. At ten users, Growth costs ₹501 less. If you need weekly reports or CSV export, compare Growth even for five users.</p>
+     <h2 className="mt-10 font-display text-2xl">Run the same test in each tool</h2>
+     <ol className="mt-4 list-decimal space-y-3 pl-5 leading-7"><li>Import ten sample leads. Check duplicate handling and who owns each record.</li><li>Move one deal to proposal, add a call note and schedule a reminder. Ask a second rep to find the next action.</li><li>Check whether the manager can review overdue calls and export the required fields on the quoted plan.</li></ol>
+     <p className="mt-5 text-sm text-moss">Published by SalesFlow Hub. The 7-day trial uses Starter limits. A larger team can book a demo to review higher-tier workflows.</p>
+   </section>
       <section className="pb-20">
         <Reveal>
           <div className="rounded-3xl bg-forest p-10 text-center shadow-2xl shadow-forest/30 sm:p-14">
