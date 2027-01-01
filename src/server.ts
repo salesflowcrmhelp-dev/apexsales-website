@@ -100,7 +100,7 @@ export default {
       !request.headers.has("cookie");
     const cache = isPublicHtmlGet ? getEdgeCache() : undefined;
     const cacheKey = isPublicHtmlGet
-      ? new Request(url.origin + "/__cache/answers-v2" + url.pathname + url.search, { method: "GET" })
+      ? new Request(url.origin + "/__cache/resources-v3" + url.pathname + url.search, { method: "GET" })
       : undefined;
 
     if (cache && cacheKey) {

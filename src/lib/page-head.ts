@@ -3,12 +3,16 @@ const image = origin + "/salesflow-social.png";
 const alt = "SalesFlow Hub sales CRM for Indian teams — new enquiry, demo and follow-up";
 
 type PageData = {
+  article?: string;
   questions?: ReadonlyArray<{ q: string; a: string }>;
   plans?: ReadonlyArray<{ name: string; price: string; tagline: string }>;
   guides?: ReadonlyArray<{ id: string; title: string }>;
 };
 
 const labels: Record<string, string> = {
+  "/lead-tracker-template": "Free sales lead tracker template for spreadsheets",
+  "/sales-follow-up-examples": "Sales follow-up messages after a demo or quote",
+  "/crm-cost-calculator": "CRM cost calculator for Indian sales teams",
   "/product": "CRM features", "/customers": "Use cases", "/pricing": "Pricing",
   "/packages": "Workspace packages", "/blog": "Sales blog", "/guides": "Sales guides",
   "/privacy": "Privacy policy", "/compare": "Compare CRM options", "/assistant": "AI sales assistant",
@@ -22,7 +26,7 @@ export function pageHead(path: string, title: string, description: string, data:
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: data.article ? "article" : "website" },
       { property: "og:site_name", content: "SalesFlow Hub" },
       { property: "og:locale", content: "en_IN" },
       { property: "og:url", content: url },
@@ -60,6 +64,11 @@ export function pageHead(path: string, title: string, description: string, data:
               }))
             } : undefined,
           },
+          ...(data.article ? [{
+            "@type": "BlogPosting", "@id": url + "#article", headline: data.article, url, description, image,
+            datePublished: "2027-01-01", author: { "@id": origin + "/#org" }, publisher: { "@id": origin + "/#org" },
+            mainEntityOfPage: { "@id": url + "#page" }, inLanguage: "en-IN"
+          }] : []),
           ...(labels[path] ? [{
             "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
             itemListElement: [

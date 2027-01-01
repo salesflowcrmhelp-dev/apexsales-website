@@ -3,7 +3,7 @@ import { useRouterState } from "@tanstack/react-router";
 
 const id = "G-1KFTF1ZZM8";
 const key = "sfh-web-analytics-v1";
-const pages = new Set(["/", "/product", "/pricing", "/packages", "/guides", "/blog", "/privacy", "/customers", "/compare", "/assistant"]);
+const pages = new Set(["/", "/product", "/pricing", "/packages", "/guides", "/blog", "/privacy", "/customers", "/compare", "/assistant", "/lead-tracker-template", "/sales-follow-up-examples", "/crm-cost-calculator"]);
 type Choice = "yes" | "no" | null;
 const win = () => window as Window & { dataLayer?: unknown[]; [k: string]: unknown };
 function tag(..._args: unknown[]) {

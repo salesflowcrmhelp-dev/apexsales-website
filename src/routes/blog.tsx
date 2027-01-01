@@ -1,10 +1,11 @@
+import { reading } from "@/lib/reading";
 import { pageHead } from "@/lib/page-head";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/site";
 import { Reveal } from "@/components/reveal";
 
 export const Route = createFileRoute("/blog")({
-  head: () => pageHead("/blog", "Sales Forecasting & Pipeline Tips | SalesFlow Hub Blog", "Learn how to run a Friday forecast review, define pipeline stages and write call notes that help the next sales rep follow up."),
+  head: () => pageHead("/blog", "Free Sales Templates, CRM Calculator & Guides | SalesFlow Hub", "Download a sales lead tracker, estimate CRM costs and use practical follow-up messages. Explore short guides to forecasting and pipeline reviews."),
   component: BlogPage,
 });
 
@@ -60,7 +61,7 @@ function BlogPage() {
             Blog
           </span>
           <h1 className="mx-auto mt-5 max-w-[22ch] font-display text-3xl leading-[1.1] text-pretty sm:text-5xl">
-            Notes from the revenue floor.
+            Sales guides and free tools
           </h1>
           <p className="mx-auto mt-5 max-w-[48ch] text-base text-moss sm:text-lg">
             Short, practical writing on pipeline, forecasting, and the daily habits of teams that
@@ -69,6 +70,15 @@ function BlogPage() {
         </section>
       </Reveal>
 
+      <section aria-label="Featured sales resources" className="mb-12 grid gap-5 md:grid-cols-3">
+        {reading.map(post=><a key={post.slug} href={"/"+post.slug} className="card-solid hover-lift flex flex-col rounded-3xl p-6">
+          <span className="eyebrow">{post.tag}</span>
+          <h2 className="mt-5 font-display text-2xl leading-tight">{post.title}</h2>
+          <p className="mt-4 mb-7 text-sm leading-6 text-moss">{post.description}</p>
+          <span className="mt-auto font-semibold">Open resource →</span>
+        </a>)}
+      </section>
+      <h2 className="mb-5 font-display text-2xl">Short reads for sales managers</h2>
       <section className="grid gap-4 sm:grid-cols-2">
         {POSTS.map((post, i) => (
           <Reveal key={post.title} delay={i * 90} className="hover-lift">

@@ -210,6 +210,7 @@ function PricingPage() {
           </div>)}
         </div>
         <Link to="/packages" className="mt-6 inline-block font-semibold underline underline-offset-4">See all plan limits and features</Link>
+        <a className="mt-4 block font-semibold underline underline-offset-4" href="/crm-cost-calculator">Calculate monthly and annual CRM costs</a>
       </section>
 
       <section id="faq" className="py-12">
