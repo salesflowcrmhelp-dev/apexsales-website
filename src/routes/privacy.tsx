@@ -65,6 +65,11 @@ function PrivacyPage() {
           </div>
         ))}
       </section>
+      <section className="pb-8 text-sm text-forest">
+        <h2 className="font-display text-xl">Optional website analytics</h2>
+        <p className="my-3">If you allow analytics, Google Analytics uses cookies to measure page visits and completed demo requests on salesflowhub.cloud. Google receives usage, browser and device information. We do not send demo form fields or chat messages to Analytics. This choice does not affect CRM access. You can withdraw permission here at any time.</p>
+        <button type="button" className="underline" onClick={() => window.dispatchEvent(new Event("sfh:preferences"))}>Change analytics preferences</button>
+      </section>
       <p className="pb-10 text-sm text-forest"><a className="underline" href="mailto:salesflowcrmhelp@gmail.com">Contact us about privacy</a> · <a className="underline" href="https://app.salesflowhub.cloud/terms">Terms of Service</a></p>
     </PageShell>
   );
